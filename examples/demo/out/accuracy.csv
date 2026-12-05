@@ -1,0 +1,37 @@
+kind,key,n,mean_booked,mean_actual,bias,mae,within
+surgeon,S12,124,34.48,56.73,22.25,23.15,0.3145
+surgeon,S11,99,51.52,59.32,7.81,12.33,0.8081
+surgeon,S10,72,65.62,67.46,1.83,8.69,0.8611
+surgeon,S07,69,63.26,64.2,0.94,9.23,0.8261
+surgeon,S02,64,100.08,99.58,-0.5,15.84,0.625
+surgeon,S06,63,77.38,96.67,19.29,20.46,0.3968
+surgeon,S08,62,66.53,69.84,3.31,12.15,0.7097
+surgeon,S05,57,61.58,107.98,46.4,46.4,0.0526
+surgeon,S09,57,92.11,62.46,-29.65,29.65,0.2807
+surgeon,S16,51,107.06,103.65,-3.41,16.75,0.5294
+surgeon,S15,50,106.8,103.66,-3.14,15.22,0.66
+surgeon,S01,44,105.68,98.41,-7.27,30.68,0.4318
+surgeon,S04,43,81.98,82.91,0.93,12.23,0.7209
+surgeon,S13,43,103.95,103.47,-0.49,16.58,0.5814
+surgeon,S14,36,107.5,112.39,4.89,17.44,0.5833
+surgeon,S03,27,85.0,82.48,-2.52,10.96,0.7778
+procedure,Appendectomy,85,55.41,61.84,6.42,11.53,0.7059
+procedure,Tonsillectomy,85,36.71,51.47,14.76,15.49,0.4706
+procedure,Tympanostomy tubes,74,22.09,30.2,8.11,9.81,0.7703
+procedure,Sinus surgery,65,72.0,98.12,26.12,31.85,0.3385
+procedure,Dilation and curettage,51,37.65,31.35,-6.29,8.41,0.7843
+procedure,Fracture fixation,50,108.9,109.2,0.3,18.78,0.46
+procedure,Laparoscopic cholecystectomy,50,67.5,93.86,26.36,29.6,0.24
+procedure,Laparotomy,47,150.0,145.17,-4.83,23.64,0.383
+procedure,Laparoscopy,46,74.02,64.65,-9.37,18.8,0.5652
+procedure,Ureteroscopy,46,72.07,69.91,-2.15,12.59,0.6739
+procedure,Inguinal hernia repair,45,58.67,74.42,15.76,19.58,0.4889
+procedure,Knee arthroscopy,44,81.48,74.59,-6.89,13.84,0.5909
+procedure,Cystoscopy,43,30.0,35.6,5.6,6.02,0.9767
+procedure,Prostate resection,41,94.02,96.32,2.29,12.63,0.6829
+procedure,Hip fracture repair,37,105.0,104.65,-0.35,14.68,0.6757
+procedure,Hysterectomy,32,145.31,120.12,-25.19,31.94,0.375
+procedure,Total knee replacement,31,147.58,139.9,-7.68,27.1,0.3226
+procedure,ACL repair,30,128.0,137.87,9.87,33.67,0.4667
+procedure,Carpal tunnel release,30,45.0,39.17,-5.83,6.7,1.0
+procedure,Colon resection,29,135.0,182.9,47.9,51.55,0.1724

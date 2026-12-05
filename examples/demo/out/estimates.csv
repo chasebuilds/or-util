@@ -1,0 +1,51 @@
+surgeon,procedure,service,n,estimate_minutes,mean_booked_minutes,estimate_minus_booked
+S01,ACL repair,Orthopedics,8,130.0,150.0,-20.0
+S01,Carpal tunnel release,Orthopedics,11,37.0,45.0,-8.0
+S01,Knee arthroscopy,Orthopedics,17,74.0,91.8,-17.8
+S01,Total knee replacement,Orthopedics,8,130.0,174.4,-44.4
+S02,ACL repair,Orthopedics,16,118.0,120.0,-2.0
+S02,Carpal tunnel release,Orthopedics,11,39.0,45.0,-6.0
+S02,Knee arthroscopy,Orthopedics,18,73.5,75.0,-1.5
+S02,Total knee replacement,Orthopedics,19,134.0,138.9,-4.9
+S03,ACL repair,Orthopedics,6,113.0,120.0,-7.0
+S03,Carpal tunnel release,Orthopedics,8,39.5,45.0,-5.5
+S03,Knee arthroscopy,Orthopedics,9,71.0,75.0,-4.0
+S03,Total knee replacement,Orthopedics,4,162.5,135.0,27.5
+S04,Appendectomy,General Surgery,15,58.0,60.0,-2.0
+S04,Colon resection,General Surgery,5,170.0,177.0,-7.0
+S04,Inguinal hernia repair,General Surgery,13,66.0,69.2,-3.2
+S04,Laparoscopic cholecystectomy,General Surgery,10,83.5,84.0,-0.5
+S05,Appendectomy,General Surgery,12,68.0,43.8,24.2
+S05,Colon resection,General Surgery,9,208.0,111.7,96.3
+S05,Inguinal hernia repair,General Surgery,12,84.5,45.0,39.5
+S05,Laparoscopic cholecystectomy,General Surgery,23,102.0,60.0,42.0
+S06,Appendectomy,General Surgery,11,63.0,45.0,18.0
+S06,Colon resection,General Surgery,15,168.0,135.0,33.0
+S06,Inguinal hernia repair,General Surgery,20,67.0,60.0,7.0
+S06,Laparoscopic cholecystectomy,General Surgery,17,82.0,67.9,14.1
+S07,Cystoscopy,Urology,24,35.5,30.0,5.5
+S07,Prostate resection,Urology,19,94.0,93.2,0.8
+S07,Ureteroscopy,Urology,26,67.5,72.1,-4.6
+S08,Cystoscopy,Urology,19,34.0,30.0,4.0
+S08,Prostate resection,Urology,22,105.0,94.8,10.2
+S08,Ureteroscopy,Urology,20,70.5,72.0,-1.5
+S09,Dilation and curettage,Gynecology,26,31.5,45.0,-13.5
+S09,Hysterectomy,Gynecology,13,127.0,182.3,-55.3
+S09,Laparoscopy,Gynecology,18,62.5,95.0,-32.5
+S10,Dilation and curettage,Gynecology,25,29.0,30.0,-1.0
+S10,Hysterectomy,Gynecology,19,117.0,120.0,-3.0
+S10,Laparoscopy,Gynecology,28,66.5,60.5,6.0
+S11,Sinus surgery,ENT,26,90.0,90.0,0.0
+S11,Tonsillectomy,ENT,38,52.0,45.0,7.0
+S11,Tympanostomy tubes,ENT,35,30.0,30.0,0.0
+S12,Sinus surgery,ENT,38,91.0,60.0,31.0
+S12,Tonsillectomy,ENT,47,50.0,30.0,20.0
+S12,Tympanostomy tubes,ENT,39,30.0,15.0,15.0
+S13,Appendectomy,General Surgery,22,63.5,60.0,3.5
+S13,Laparotomy,General Surgery,21,140.0,150.0,-10.0
+S14,Fracture fixation,Orthopedics,20,108.0,109.5,-1.5
+S14,Hip fracture repair,Orthopedics,16,106.5,105.0,1.5
+S15,Appendectomy,General Surgery,24,60.0,60.0,0.0
+S15,Laparotomy,General Surgery,26,140.5,150.0,-9.5
+S16,Fracture fixation,Orthopedics,30,101.0,108.5,-7.5
+S16,Hip fracture repair,Orthopedics,21,96.0,105.0,-9.0

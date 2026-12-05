@@ -1,0 +1,120 @@
+or-util report: Synthetic Community Hospital (fictional)
+As of 2026-10-15. Window 2026-08-03 to 2026-10-11. Staffed day 07:30 to 15:30. Times in minutes.
+Synthetic data only. Flags are for review. Measures are modeled on common perioperative measures with configurable definitions; this is not an official standard.
+
+Summary
+  Cases read / used                        1,033 / 1,025
+  Cases with in-room times                 961
+  Block days                               260 (226 counted)
+  Room utilization (staffed day)           45.3%
+  Block utilization                        63.0%
+  First-case on-time starts (grace 5 min)  84.7% (199 of 235)
+  Turnover, median                         35.0 min (n 591)
+  Overtime past staffed end                1,557 min on 26 room-days
+  Same-day cancellation rate               6.2% (56 of 896)
+  Booked duration within 15 min            57%
+  Data-quality flags                       40 (18 error, 22 warning)
+
+Rooms (utilization = in-room minutes inside the staffed day / staffed minutes; OT = overtime)
+  Room       Room-days  Cases  Utilization  First cases  On time  Turnover med  OT days  OT min
+  OR1               50    117        44.5%           46    84.8%          38.0        1     271
+  OR2               50    148        57.6%           47    89.4%          34.0        9     461
+  OR3               50    136        37.5%           46    84.8%          36.0        0       0
+  OR4               50    205        54.5%           48    87.5%          32.0        9     623
+  OR5               50    175        45.3%           48    77.1%          35.0        0       0
+  OR6               50    141        32.1%            0        -          40.0        7     202
+  All rooms        300    922        45.3%          235    84.7%          35.0       26   1,557
+
+Blocks by owner (turnover credit 30 min; released time not counted in utilization)
+  Owner            Block-days  Counted  Allocated h  Used h  Utilization  On time  Late  Empty unreleased
+  (no owner)                2        0          0.0     0.0            -        0     0                 0
+  ENT                      30       27        216.0   180.1        83.4%        1     2                 0
+  General Surgery          50       46        368.0   266.0        72.3%        4     0                 1
+  Gynecology               59       48        352.0   166.3        47.2%        8     3                 1
+  Orthopedics              50       44        352.0   193.9        55.1%        5     1                 2
+  S02                      10        9         72.0    46.5        64.5%        1     0                 0
+  S07                      10       10         80.0    50.7        63.4%        0     0                 0
+  S11                      19       15        120.0    84.9        70.8%        3     1                 0
+  Urology                  30       27        180.0   108.1        60.0%        3     0                 1
+  All blocks              260      226       1740.0  1096.4        63.0%       25     7                 5
+  Released on time 25, released late 7, unreleased 226 (5 of them empty), no owner 2.
+
+Turnover: 591 gaps, mean 38.0, median 35.0, 90th percentile 53.0 min. 62 gaps over 120 min left out, 3 overlaps left out.
+
+Same-day cancellations: 56 of 896 booked cases (6.2%); 0 cancelled earlier and not counted.
+  Reason                   n  Share
+  Prior case ran over     22    39%
+  Patient not ready        9    16%
+  Patient illness          8    14%
+  Equipment unavailable    6    11%
+  Surgeon unavailable      5     9%
+  No bed available         4     7%
+  Patient did not arrive   2     4%
+
+Duration accuracy (booked vs actual, room basis; bias = actual minus booked, within = +/-15 min)
+               n  Booked  Actual  Bias   MAE  Within
+  All cases  961    75.2    80.9   5.8  18.6     57%
+
+By surgeon
+         n  Booked  Actual   Bias   MAE  Within
+  S12  124    34.5    56.7   22.2  23.2     31%
+  S11   99    51.5    59.3    7.8  12.3     81%
+  S10   72    65.6    67.5    1.8   8.7     86%
+  S07   69    63.3    64.2    0.9   9.2     83%
+  S02   64   100.1    99.6   -0.5  15.8     62%
+  S06   63    77.4    96.7   19.3  20.5     40%
+  S08   62    66.5    69.8    3.3  12.1     71%
+  S05   57    61.6   108.0   46.4  46.4      5%
+  S09   57    92.1    62.5  -29.6  29.6     28%
+  S16   51   107.1   103.6   -3.4  16.7     53%
+  S15   50   106.8   103.7   -3.1  15.2     66%
+  S01   44   105.7    98.4   -7.3  30.7     43%
+  S04   43    82.0    82.9    0.9  12.2     72%
+  S13   43   104.0   103.5   -0.5  16.6     58%
+  S14   36   107.5   112.4    4.9  17.4     58%
+  S03   27    85.0    82.5   -2.5  11.0     78%
+
+By procedure
+                                 n  Booked  Actual   Bias   MAE  Within
+  Appendectomy                  85    55.4    61.8    6.4  11.5     71%
+  Tonsillectomy                 85    36.7    51.5   14.8  15.5     47%
+  Tympanostomy tubes            74    22.1    30.2    8.1   9.8     77%
+  Sinus surgery                 65    72.0    98.1   26.1  31.8     34%
+  Dilation and curettage        51    37.6    31.4   -6.3   8.4     78%
+  Fracture fixation             50   108.9   109.2    0.3  18.8     46%
+  Laparoscopic cholecystectomy  50    67.5    93.9   26.4  29.6     24%
+  Laparotomy                    47   150.0   145.2   -4.8  23.6     38%
+  Laparoscopy                   46    74.0    64.7   -9.4  18.8     57%
+  Ureteroscopy                  46    72.1    69.9   -2.2  12.6     67%
+  Inguinal hernia repair        45    58.7    74.4   15.8  19.6     49%
+  Knee arthroscopy              44    81.5    74.6   -6.9  13.8     59%
+  Cystoscopy                    43    30.0    35.6    5.6   6.0     98%
+  Prostate resection            41    94.0    96.3    2.3  12.6     68%
+  Hip fracture repair           37   105.0   104.6   -0.4  14.7     68%
+  Hysterectomy                  32   145.3   120.1  -25.2  31.9     38%
+  Total knee replacement        31   147.6   139.9   -7.7  27.1     32%
+  ACL repair                    30   128.0   137.9    9.9  33.7     47%
+  Carpal tunnel release         30    45.0    39.2   -5.8   6.7    100%
+  Colon resection               29   135.0   182.9   47.9  51.6     17%
+
+Better-estimate back-test. The better estimate is the median of earlier actual durations for the surgeon and procedure (then the service and procedure, then the service). It is a simple planning aid, not a validated model.
+  941 cases tested, 20 without enough history.
+                     n  Bias   MAE  Within
+  booked           941   5.7  18.4     57%
+  better estimate  941   1.8  14.2     73%
+  MAE change: -23.1%. Basis: surgeon+procedure 796, service+procedure 96, service 49.
+
+Flags (40; showing 12)
+  ID         Severity  Flag                                Line       Subject  Detail
+  OR001-001  error     Times out of order                  cases:19   C000018  close is before incision; left out of timing metrics
+  OR001-002  error     Times out of order                  cases:260  C000258  out_of_room is before close; left out of timing metrics
+  OR001-003  error     Times out of order                  cases:410  C000407  incision is before in_room; left out of timing metrics
+  OR001-004  error     Times out of order                  cases:670  C000666  incision is before in_room; left out of timing metrics
+  OR002-001  warning   Cases overlap in one room           cases:358  C000355  in room 10:45 while C000348 is in OR1 until 11:00
+  OR002-002  warning   Cases overlap in one room           cases:695  C000691  in room 12:46 while C000683 is in OR5 until 13:01
+  OR002-003  warning   Cases overlap in one room           cases:842  C000838  in room 09:52 while C000832 is in OR2 until 10:07
+  OR003-001  warning   Surgeon in two rooms at once        cases:133  C000132  S05 is in OR2 at 13:36 and in OR4 (C000133) until 14:48
+  OR003-002  warning   Surgeon in two rooms at once        cases:281  C000279  S08 is in OR2 at 08:04 and in OR3 (C000280) until 09:08
+  OR003-003  warning   Surgeon in two rooms at once        cases:762  C000758  S07 is in OR4 at 07:30 and in OR3 (C000757) until 08:36
+  OR004-001  error     Times missing for a completed case  cases:184  C000183  completed case is missing incision
+  OR004-002  error     Times missing for a completed case  cases:221  C000219  completed case is missing out_of_room

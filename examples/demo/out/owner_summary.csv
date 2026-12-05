@@ -1,0 +1,10 @@
+owner,block_days,counted_days,allocated_minutes,used_minutes,utilization,other_owner_minutes,released_on_time,released_late,released_other,unreleased,unreleased_empty,no_owner
+(no owner),2,0,0,0,,0,0,0,0,0,0,2
+ENT,30,27,12960.0,10805.0,0.8337,469.0,1,2,0,27,0,0
+General Surgery,50,46,22080.0,15961.0,0.7229,535.0,4,0,0,46,1,0
+Gynecology,59,48,21120.0,9978.0,0.4724,1906.0,8,3,0,48,1,0
+Orthopedics,50,44,21120.0,11635.0,0.5509,890.0,5,1,0,44,2,0
+S02,10,9,4320.0,2787.0,0.6451,270.0,1,0,0,9,0,0
+S07,10,10,4800.0,3042.0,0.6338,0.0,0,0,0,10,0,0
+S11,19,15,7200.0,5094.0,0.7075,887.0,3,1,0,15,0,0
+Urology,30,27,10800.0,6484.0,0.6004,408.0,3,0,0,27,1,0

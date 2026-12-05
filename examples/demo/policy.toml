@@ -1,0 +1,31 @@
+org_name = "Synthetic Community Hospital (fictional)"
+as_of = 2026-10-15             # future-date check (OR010) uses this; omit to use today
+
+[day]
+staffed_start = "07:30"        # staffed day for room utilization, overtime and OR008
+staffed_end = "15:30"
+staffed_days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
+
+[blocks]
+turnover_credit_minutes = 30   # credit for the gap before the next case in the block
+count_released_time = false    # released block time stays out of the utilization denominator
+
+[starts]
+grace_minutes = 5              # first case is on time when in-room is within this of schedule
+
+[turnover]
+cap_minutes = 120              # wheels-out to wheels-in gaps over this are left out
+
+[overtime]
+include_emergency = false      # emergency cases do not count as overtime
+
+[estimate]
+basis = "room"                 # "room" = in-room to out-of-room, "procedure" = incision to close
+within_minutes = 15            # a case is accurate when within this many minutes
+min_history = 3                # earlier cases needed before a history median is used
+
+[flags]
+min_case_minutes = 10          # OR006: duration floor
+max_case_minutes = 600         # OR006: duration ceiling
+outlier_ratio = 3.0            # OR006: over this many times, or under 1/this of, the median
+outlier_min_n = 8              # OR006: cases of a procedure needed for the median check

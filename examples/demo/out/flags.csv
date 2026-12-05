@@ -1,0 +1,41 @@
+id,rule,severity,flag,file,line,subject,message
+OR001-001,OR001,error,Times out of order,cases,19,C000018,close is before incision; left out of timing metrics
+OR001-002,OR001,error,Times out of order,cases,260,C000258,out_of_room is before close; left out of timing metrics
+OR001-003,OR001,error,Times out of order,cases,410,C000407,incision is before in_room; left out of timing metrics
+OR001-004,OR001,error,Times out of order,cases,670,C000666,incision is before in_room; left out of timing metrics
+OR002-001,OR002,warning,Cases overlap in one room,cases,358,C000355,in room 10:45 while C000348 is in OR1 until 11:00
+OR002-002,OR002,warning,Cases overlap in one room,cases,695,C000691,in room 12:46 while C000683 is in OR5 until 13:01
+OR002-003,OR002,warning,Cases overlap in one room,cases,842,C000838,in room 09:52 while C000832 is in OR2 until 10:07
+OR003-001,OR003,warning,Surgeon in two rooms at once,cases,133,C000132,S05 is in OR2 at 13:36 and in OR4 (C000133) until 14:48
+OR003-002,OR003,warning,Surgeon in two rooms at once,cases,281,C000279,S08 is in OR2 at 08:04 and in OR3 (C000280) until 09:08
+OR003-003,OR003,warning,Surgeon in two rooms at once,cases,762,C000758,S07 is in OR4 at 07:30 and in OR3 (C000757) until 08:36
+OR004-001,OR004,error,Times missing for a completed case,cases,184,C000183,completed case is missing incision
+OR004-002,OR004,error,Times missing for a completed case,cases,221,C000219,completed case is missing out_of_room
+OR004-003,OR004,error,Times missing for a completed case,cases,365,C000362,completed case is missing in_room
+OR004-004,OR004,error,Times missing for a completed case,cases,398,C000395,completed case is missing close
+OR005-001,OR005,error,Cancelled case has an in-room time,cases,649,C000645,cancelled but in_room is 14:07; left out of timing metrics
+OR005-002,OR005,error,Cancelled case has an in-room time,cases,671,C000667,cancelled but in_room is 12:37; left out of timing metrics
+OR005-003,OR005,error,Cancelled case has an in-room time,cases,957,C000953,cancelled but in_room is 14:07; left out of timing metrics
+OR006-001,OR006,warning,Case duration outlier,cases,88,C000087,605 min is over the 600 min ceiling
+OR006-002,OR006,warning,Case duration outlier,cases,424,C000420,605 min is over the 600 min ceiling
+OR006-003,OR006,warning,Case duration outlier,cases,793,C000789,4 min is under the 10 min floor
+OR006-004,OR006,warning,Case duration outlier,cases,896,C000892,4 min is under the 10 min floor
+OR007-001,OR007,warning,Block has no owner,blocks,42,OR5 2026-09-11,block row has no owner
+OR007-002,OR007,warning,Block has no owner,blocks,57,OR5 2026-10-01,block row has no owner
+OR008-001,OR008,warning,"Outside staffed hours, no emergency flag",cases,194,C000193,"in room at Sat 08:10, outside staffed hours, case type is elective"
+OR008-002,OR008,warning,"Outside staffed hours, no emergency flag",cases,543,C000539,"in room at Tue 16:45, outside staffed hours, case type is add-on"
+OR008-003,OR008,warning,"Outside staffed hours, no emergency flag",cases,718,C000714,"in room at Sun 10:10, outside staffed hours, case type is elective"
+OR009-001,OR009,warning,Duplicate case id,cases,210,C000208,case id already used on line 209; this row is left out
+OR009-002,OR009,warning,Duplicate case id,cases,355,C000352,case id already used on line 354; this row is left out
+OR009-003,OR009,warning,Duplicate case id,cases,419,C000415,case id already used on line 418; this row is left out
+OR009-004,OR009,warning,Duplicate case id,cases,1010,C001005,case id already used on line 1009; this row is left out
+OR010-001,OR010,error,Date after the as-of date,cases,1032,C001027,date 2026-10-19 is after the as-of date 2026-10-15; this row is left out
+OR010-002,OR010,error,Date after the as-of date,cases,1033,C001028,date 2026-10-20 is after the as-of date 2026-10-15; this row is left out
+OR010-003,OR010,error,Date after the as-of date,cases,1034,C001029,date 2026-10-22 is after the as-of date 2026-10-15; this row is left out
+OR011-001,OR011,error,Value could not be read,cases,131,C000130,could not read: out_of_room
+OR011-002,OR011,error,Value could not be read,cases,180,C000179,could not read: in_room
+OR011-003,OR011,error,Value could not be read,cases,241,C000239,could not read: date
+OR011-004,OR011,error,Value could not be read,cases,763,C000759,could not read: booked_minutes
+OR012-001,OR012,warning,Case type not recognized,cases,85,C000084,"case type not recognized, treated as elective"
+OR012-002,OR012,warning,Case type not recognized,cases,125,C000124,"case type not recognized, treated as elective"
+OR012-003,OR012,warning,Case type not recognized,cases,480,C000476,"case type not recognized, treated as elective"

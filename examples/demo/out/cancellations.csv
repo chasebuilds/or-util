@@ -1,0 +1,13 @@
+kind,key,cancelled,share_or_rate
+reason,Prior case ran over,22,0.3929
+reason,Patient not ready,9,0.1607
+reason,Patient illness,8,0.1429
+reason,Equipment unavailable,6,0.1071
+reason,Surgeon unavailable,5,0.0893
+reason,No bed available,4,0.0714
+reason,Patient did not arrive,2,0.0357
+service,ENT,21,0.0854
+service,General Surgery,10,0.0483
+service,Orthopedics,7,0.0432
+service,Gynecology,11,0.0775
+service,Urology,7,0.0504

@@ -1,0 +1,1801 @@
+{
+  "tool": "or-util 0.1.0",
+  "org": "Synthetic Community Hospital (fictional)",
+  "as_of": "2026-10-15",
+  "window": {
+    "first": "2026-08-03",
+    "last": "2026-10-11"
+  },
+  "note": "Synthetic data only. Flags are for review. Measures are modeled on common perioperative measures with configurable definitions; this is not an official standard.",
+  "policy": {
+    "staffed_start": "07:30",
+    "staffed_end": "15:30",
+    "turnover_credit_minutes": 30.0,
+    "count_released_time": false,
+    "grace_minutes": 5.0,
+    "turnover_cap_minutes": 120.0,
+    "basis": "room",
+    "within_minutes": 15.0,
+    "min_history": 3
+  },
+  "totals": {
+    "cases_read": 1033,
+    "cases_used": 1025,
+    "cases_timed": 961,
+    "cases_left_out": 8,
+    "cancelled": 56,
+    "blocks_read": 60,
+    "block_days": 260,
+    "rooms": 6,
+    "surgeons": 16,
+    "flags": 40,
+    "errors": 18,
+    "warnings": 22
+  },
+  "rooms": [
+    {
+      "room": "OR1",
+      "room_days": 50,
+      "cases": 117,
+      "staffed_minutes": 24000,
+      "used_minutes": 10681.0,
+      "utilization": 0.445
+    },
+    {
+      "room": "OR2",
+      "room_days": 50,
+      "cases": 148,
+      "staffed_minutes": 24000,
+      "used_minutes": 13830.0,
+      "utilization": 0.5763
+    },
+    {
+      "room": "OR3",
+      "room_days": 50,
+      "cases": 136,
+      "staffed_minutes": 24000,
+      "used_minutes": 9008.0,
+      "utilization": 0.3753
+    },
+    {
+      "room": "OR4",
+      "room_days": 50,
+      "cases": 205,
+      "staffed_minutes": 24000,
+      "used_minutes": 13082.0,
+      "utilization": 0.5451
+    },
+    {
+      "room": "OR5",
+      "room_days": 50,
+      "cases": 175,
+      "staffed_minutes": 24000,
+      "used_minutes": 10868.0,
+      "utilization": 0.4528
+    },
+    {
+      "room": "OR6",
+      "room_days": 50,
+      "cases": 141,
+      "staffed_minutes": 24000,
+      "used_minutes": 7704.0,
+      "utilization": 0.321
+    },
+    {
+      "room": "All rooms",
+      "room_days": 300,
+      "cases": 922,
+      "staffed_minutes": 144000,
+      "used_minutes": 65173.0,
+      "utilization": 0.4526
+    }
+  ],
+  "blocks": {
+    "overall": {
+      "key": "All blocks",
+      "block_days": 260,
+      "counted_days": 226,
+      "allocated_minutes": 104400.0,
+      "used_minutes": 65786.0,
+      "utilization": 0.6301,
+      "other_owner_minutes": 5365.0,
+      "released_on_time": 25,
+      "released_late": 7,
+      "released_other": 0,
+      "unreleased": 226,
+      "unreleased_empty": 5,
+      "no_owner": 2
+    },
+    "by_owner": [
+      {
+        "key": "(no owner)",
+        "block_days": 2,
+        "counted_days": 0,
+        "allocated_minutes": 0,
+        "used_minutes": 0,
+        "utilization": null,
+        "other_owner_minutes": 0,
+        "released_on_time": 0,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 0,
+        "unreleased_empty": 0,
+        "no_owner": 2
+      },
+      {
+        "key": "ENT",
+        "block_days": 30,
+        "counted_days": 27,
+        "allocated_minutes": 12960.0,
+        "used_minutes": 10805.0,
+        "utilization": 0.8337,
+        "other_owner_minutes": 469.0,
+        "released_on_time": 1,
+        "released_late": 2,
+        "released_other": 0,
+        "unreleased": 27,
+        "unreleased_empty": 0,
+        "no_owner": 0
+      },
+      {
+        "key": "General Surgery",
+        "block_days": 50,
+        "counted_days": 46,
+        "allocated_minutes": 22080.0,
+        "used_minutes": 15961.0,
+        "utilization": 0.7229,
+        "other_owner_minutes": 535.0,
+        "released_on_time": 4,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 46,
+        "unreleased_empty": 1,
+        "no_owner": 0
+      },
+      {
+        "key": "Gynecology",
+        "block_days": 59,
+        "counted_days": 48,
+        "allocated_minutes": 21120.0,
+        "used_minutes": 9978.0,
+        "utilization": 0.4724,
+        "other_owner_minutes": 1906.0,
+        "released_on_time": 8,
+        "released_late": 3,
+        "released_other": 0,
+        "unreleased": 48,
+        "unreleased_empty": 1,
+        "no_owner": 0
+      },
+      {
+        "key": "Orthopedics",
+        "block_days": 50,
+        "counted_days": 44,
+        "allocated_minutes": 21120.0,
+        "used_minutes": 11635.0,
+        "utilization": 0.5509,
+        "other_owner_minutes": 890.0,
+        "released_on_time": 5,
+        "released_late": 1,
+        "released_other": 0,
+        "unreleased": 44,
+        "unreleased_empty": 2,
+        "no_owner": 0
+      },
+      {
+        "key": "S02",
+        "block_days": 10,
+        "counted_days": 9,
+        "allocated_minutes": 4320.0,
+        "used_minutes": 2787.0,
+        "utilization": 0.6451,
+        "other_owner_minutes": 270.0,
+        "released_on_time": 1,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 9,
+        "unreleased_empty": 0,
+        "no_owner": 0
+      },
+      {
+        "key": "S07",
+        "block_days": 10,
+        "counted_days": 10,
+        "allocated_minutes": 4800.0,
+        "used_minutes": 3042.0,
+        "utilization": 0.6338,
+        "other_owner_minutes": 0.0,
+        "released_on_time": 0,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 10,
+        "unreleased_empty": 0,
+        "no_owner": 0
+      },
+      {
+        "key": "S11",
+        "block_days": 19,
+        "counted_days": 15,
+        "allocated_minutes": 7200.0,
+        "used_minutes": 5094.0,
+        "utilization": 0.7075,
+        "other_owner_minutes": 887.0,
+        "released_on_time": 3,
+        "released_late": 1,
+        "released_other": 0,
+        "unreleased": 15,
+        "unreleased_empty": 0,
+        "no_owner": 0
+      },
+      {
+        "key": "Urology",
+        "block_days": 30,
+        "counted_days": 27,
+        "allocated_minutes": 10800.0,
+        "used_minutes": 6484.0,
+        "utilization": 0.6004,
+        "other_owner_minutes": 408.0,
+        "released_on_time": 3,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 27,
+        "unreleased_empty": 1,
+        "no_owner": 0
+      }
+    ],
+    "by_room": [
+      {
+        "key": "OR1",
+        "block_days": 50,
+        "counted_days": 44,
+        "allocated_minutes": 21120.0,
+        "used_minutes": 11635.0,
+        "utilization": 0.5509,
+        "other_owner_minutes": 890.0,
+        "released_on_time": 5,
+        "released_late": 1,
+        "released_other": 0,
+        "unreleased": 44,
+        "unreleased_empty": 2,
+        "no_owner": 0
+      },
+      {
+        "key": "OR2",
+        "block_days": 50,
+        "counted_days": 46,
+        "allocated_minutes": 22080.0,
+        "used_minutes": 15961.0,
+        "utilization": 0.7229,
+        "other_owner_minutes": 535.0,
+        "released_on_time": 4,
+        "released_late": 0,
+        "released_other": 0,
+        "unreleased": 46,
+        "unreleased_empty": 1,
+        "no_owner": 0
+      },
+      {
+        "key": "OR3",
+        "block_days": 60,
+        "counted_days": 52,
+        "allocated_minutes": 20880.0,
+        "used_minutes": 10557.0,
+        "utilization": 0.5056,
+        "other_owner_minutes": 865.0,
+        "released_on_time": 7,
+        "released_late": 1,
+        "released_other": 0,
+        "unreleased": 52,
+        "unreleased_empty": 2,
+        "no_owner": 0
+      },
+      {
+        "key": "OR4",
+        "block_days": 50,
+        "counted_days": 46,
+        "allocated_minutes": 22080.0,
+        "used_minutes": 16634.0,
+        "utilization": 0.7534,
+        "other_owner_minutes": 739.0,
+        "released_on_time": 2,
+        "released_late": 2,
+        "released_other": 0,
+        "unreleased": 46,
+        "unreleased_empty": 0,
+        "no_owner": 0
+      },
+      {
+        "key": "OR5",
+        "block_days": 50,
+        "counted_days": 38,
+        "allocated_minutes": 18240.0,
+        "used_minutes": 10999.0,
+        "utilization": 0.603,
+        "other_owner_minutes": 2336.0,
+        "released_on_time": 7,
+        "released_late": 3,
+        "released_other": 0,
+        "unreleased": 38,
+        "unreleased_empty": 0,
+        "no_owner": 2
+      }
+    ]
+  },
+  "first_case": [
+    {
+      "room": "OR1",
+      "n": 46,
+      "on_time": 39,
+      "rate": 0.8478,
+      "mean_minutes_late": 20.0
+    },
+    {
+      "room": "OR2",
+      "n": 47,
+      "on_time": 42,
+      "rate": 0.8936,
+      "mean_minutes_late": 30.0
+    },
+    {
+      "room": "OR3",
+      "n": 46,
+      "on_time": 39,
+      "rate": 0.8478,
+      "mean_minutes_late": 21.1
+    },
+    {
+      "room": "OR4",
+      "n": 48,
+      "on_time": 42,
+      "rate": 0.875,
+      "mean_minutes_late": 22.8
+    },
+    {
+      "room": "OR5",
+      "n": 48,
+      "on_time": 37,
+      "rate": 0.7708,
+      "mean_minutes_late": 21.1
+    },
+    {
+      "room": "All rooms",
+      "n": 235,
+      "on_time": 199,
+      "rate": 0.8468,
+      "mean_minutes_late": 22.4
+    }
+  ],
+  "turnover": {
+    "overall": {
+      "n": 591,
+      "mean": 38.02,
+      "median": 35.0,
+      "p90": 53.0
+    },
+    "by_room": [
+      {
+        "room": "OR1",
+        "n": 70,
+        "mean": 39.56,
+        "median": 38.0,
+        "p90": 55.3
+      },
+      {
+        "room": "OR2",
+        "n": 100,
+        "mean": 35.3,
+        "median": 34.0,
+        "p90": 46.5
+      },
+      {
+        "room": "OR3",
+        "n": 84,
+        "mean": 41.37,
+        "median": 36.0,
+        "p90": 53.7
+      },
+      {
+        "room": "OR4",
+        "n": 157,
+        "mean": 34.9,
+        "median": 32.0,
+        "p90": 48.4
+      },
+      {
+        "room": "OR5",
+        "n": 125,
+        "mean": 35.18,
+        "median": 35.0,
+        "p90": 49.0
+      },
+      {
+        "room": "OR6",
+        "n": 55,
+        "mean": 51.2,
+        "median": 40.0,
+        "p90": 94.8
+      }
+    ],
+    "over_cap": 62,
+    "overlaps": 3
+  },
+  "overtime": [
+    {
+      "room": "OR1",
+      "room_days": 46,
+      "days_over": 1,
+      "total_minutes": 271.0,
+      "mean_per_room_day": 5.89,
+      "max_minutes": 271.0
+    },
+    {
+      "room": "OR2",
+      "room_days": 47,
+      "days_over": 9,
+      "total_minutes": 461.0,
+      "mean_per_room_day": 9.81,
+      "max_minutes": 157.0
+    },
+    {
+      "room": "OR3",
+      "room_days": 46,
+      "days_over": 0,
+      "total_minutes": 0.0,
+      "mean_per_room_day": 0.0,
+      "max_minutes": 0.0
+    },
+    {
+      "room": "OR4",
+      "room_days": 48,
+      "days_over": 9,
+      "total_minutes": 623.0,
+      "mean_per_room_day": 12.98,
+      "max_minutes": 430.0
+    },
+    {
+      "room": "OR5",
+      "room_days": 48,
+      "days_over": 0,
+      "total_minutes": 0.0,
+      "mean_per_room_day": 0.0,
+      "max_minutes": 0.0
+    },
+    {
+      "room": "OR6",
+      "room_days": 37,
+      "days_over": 7,
+      "total_minutes": 202.0,
+      "mean_per_room_day": 5.46,
+      "max_minutes": 60.0
+    },
+    {
+      "room": "All rooms",
+      "room_days": 272,
+      "days_over": 26,
+      "total_minutes": 1557.0,
+      "mean_per_room_day": 5.72,
+      "max_minutes": 430.0
+    }
+  ],
+  "cancellations": {
+    "booked": 896,
+    "same_day": 56,
+    "earlier": 0,
+    "rate": 0.0625,
+    "reasons": [
+      {
+        "reason": "Prior case ran over",
+        "n": 22,
+        "share": 0.3929
+      },
+      {
+        "reason": "Patient not ready",
+        "n": 9,
+        "share": 0.1607
+      },
+      {
+        "reason": "Patient illness",
+        "n": 8,
+        "share": 0.1429
+      },
+      {
+        "reason": "Equipment unavailable",
+        "n": 6,
+        "share": 0.1071
+      },
+      {
+        "reason": "Surgeon unavailable",
+        "n": 5,
+        "share": 0.0893
+      },
+      {
+        "reason": "No bed available",
+        "n": 4,
+        "share": 0.0714
+      },
+      {
+        "reason": "Patient did not arrive",
+        "n": 2,
+        "share": 0.0357
+      }
+    ],
+    "by_service": [
+      {
+        "service": "ENT",
+        "booked": 246,
+        "cancelled": 21,
+        "rate": 0.0854
+      },
+      {
+        "service": "General Surgery",
+        "booked": 207,
+        "cancelled": 10,
+        "rate": 0.0483
+      },
+      {
+        "service": "Orthopedics",
+        "booked": 162,
+        "cancelled": 7,
+        "rate": 0.0432
+      },
+      {
+        "service": "Gynecology",
+        "booked": 142,
+        "cancelled": 11,
+        "rate": 0.0775
+      },
+      {
+        "service": "Urology",
+        "booked": 139,
+        "cancelled": 7,
+        "rate": 0.0504
+      }
+    ]
+  },
+  "accuracy": {
+    "overall": {
+      "key": "All cases",
+      "n": 961,
+      "mean_booked": 75.17,
+      "mean_actual": 80.94,
+      "bias": 5.77,
+      "mae": 18.6,
+      "within": 0.565
+    },
+    "by_surgeon": [
+      {
+        "key": "S12",
+        "n": 124,
+        "mean_booked": 34.48,
+        "mean_actual": 56.73,
+        "bias": 22.25,
+        "mae": 23.15,
+        "within": 0.3145
+      },
+      {
+        "key": "S11",
+        "n": 99,
+        "mean_booked": 51.52,
+        "mean_actual": 59.32,
+        "bias": 7.81,
+        "mae": 12.33,
+        "within": 0.8081
+      },
+      {
+        "key": "S10",
+        "n": 72,
+        "mean_booked": 65.62,
+        "mean_actual": 67.46,
+        "bias": 1.83,
+        "mae": 8.69,
+        "within": 0.8611
+      },
+      {
+        "key": "S07",
+        "n": 69,
+        "mean_booked": 63.26,
+        "mean_actual": 64.2,
+        "bias": 0.94,
+        "mae": 9.23,
+        "within": 0.8261
+      },
+      {
+        "key": "S02",
+        "n": 64,
+        "mean_booked": 100.08,
+        "mean_actual": 99.58,
+        "bias": -0.5,
+        "mae": 15.84,
+        "within": 0.625
+      },
+      {
+        "key": "S06",
+        "n": 63,
+        "mean_booked": 77.38,
+        "mean_actual": 96.67,
+        "bias": 19.29,
+        "mae": 20.46,
+        "within": 0.3968
+      },
+      {
+        "key": "S08",
+        "n": 62,
+        "mean_booked": 66.53,
+        "mean_actual": 69.84,
+        "bias": 3.31,
+        "mae": 12.15,
+        "within": 0.7097
+      },
+      {
+        "key": "S05",
+        "n": 57,
+        "mean_booked": 61.58,
+        "mean_actual": 107.98,
+        "bias": 46.4,
+        "mae": 46.4,
+        "within": 0.0526
+      },
+      {
+        "key": "S09",
+        "n": 57,
+        "mean_booked": 92.11,
+        "mean_actual": 62.46,
+        "bias": -29.65,
+        "mae": 29.65,
+        "within": 0.2807
+      },
+      {
+        "key": "S16",
+        "n": 51,
+        "mean_booked": 107.06,
+        "mean_actual": 103.65,
+        "bias": -3.41,
+        "mae": 16.75,
+        "within": 0.5294
+      },
+      {
+        "key": "S15",
+        "n": 50,
+        "mean_booked": 106.8,
+        "mean_actual": 103.66,
+        "bias": -3.14,
+        "mae": 15.22,
+        "within": 0.66
+      },
+      {
+        "key": "S01",
+        "n": 44,
+        "mean_booked": 105.68,
+        "mean_actual": 98.41,
+        "bias": -7.27,
+        "mae": 30.68,
+        "within": 0.4318
+      },
+      {
+        "key": "S04",
+        "n": 43,
+        "mean_booked": 81.98,
+        "mean_actual": 82.91,
+        "bias": 0.93,
+        "mae": 12.23,
+        "within": 0.7209
+      },
+      {
+        "key": "S13",
+        "n": 43,
+        "mean_booked": 103.95,
+        "mean_actual": 103.47,
+        "bias": -0.49,
+        "mae": 16.58,
+        "within": 0.5814
+      },
+      {
+        "key": "S14",
+        "n": 36,
+        "mean_booked": 107.5,
+        "mean_actual": 112.39,
+        "bias": 4.89,
+        "mae": 17.44,
+        "within": 0.5833
+      },
+      {
+        "key": "S03",
+        "n": 27,
+        "mean_booked": 85.0,
+        "mean_actual": 82.48,
+        "bias": -2.52,
+        "mae": 10.96,
+        "within": 0.7778
+      }
+    ],
+    "by_procedure": [
+      {
+        "key": "Appendectomy",
+        "n": 85,
+        "mean_booked": 55.41,
+        "mean_actual": 61.84,
+        "bias": 6.42,
+        "mae": 11.53,
+        "within": 0.7059
+      },
+      {
+        "key": "Tonsillectomy",
+        "n": 85,
+        "mean_booked": 36.71,
+        "mean_actual": 51.47,
+        "bias": 14.76,
+        "mae": 15.49,
+        "within": 0.4706
+      },
+      {
+        "key": "Tympanostomy tubes",
+        "n": 74,
+        "mean_booked": 22.09,
+        "mean_actual": 30.2,
+        "bias": 8.11,
+        "mae": 9.81,
+        "within": 0.7703
+      },
+      {
+        "key": "Sinus surgery",
+        "n": 65,
+        "mean_booked": 72.0,
+        "mean_actual": 98.12,
+        "bias": 26.12,
+        "mae": 31.85,
+        "within": 0.3385
+      },
+      {
+        "key": "Dilation and curettage",
+        "n": 51,
+        "mean_booked": 37.65,
+        "mean_actual": 31.35,
+        "bias": -6.29,
+        "mae": 8.41,
+        "within": 0.7843
+      },
+      {
+        "key": "Fracture fixation",
+        "n": 50,
+        "mean_booked": 108.9,
+        "mean_actual": 109.2,
+        "bias": 0.3,
+        "mae": 18.78,
+        "within": 0.46
+      },
+      {
+        "key": "Laparoscopic cholecystectomy",
+        "n": 50,
+        "mean_booked": 67.5,
+        "mean_actual": 93.86,
+        "bias": 26.36,
+        "mae": 29.6,
+        "within": 0.24
+      },
+      {
+        "key": "Laparotomy",
+        "n": 47,
+        "mean_booked": 150.0,
+        "mean_actual": 145.17,
+        "bias": -4.83,
+        "mae": 23.64,
+        "within": 0.383
+      },
+      {
+        "key": "Laparoscopy",
+        "n": 46,
+        "mean_booked": 74.02,
+        "mean_actual": 64.65,
+        "bias": -9.37,
+        "mae": 18.8,
+        "within": 0.5652
+      },
+      {
+        "key": "Ureteroscopy",
+        "n": 46,
+        "mean_booked": 72.07,
+        "mean_actual": 69.91,
+        "bias": -2.15,
+        "mae": 12.59,
+        "within": 0.6739
+      },
+      {
+        "key": "Inguinal hernia repair",
+        "n": 45,
+        "mean_booked": 58.67,
+        "mean_actual": 74.42,
+        "bias": 15.76,
+        "mae": 19.58,
+        "within": 0.4889
+      },
+      {
+        "key": "Knee arthroscopy",
+        "n": 44,
+        "mean_booked": 81.48,
+        "mean_actual": 74.59,
+        "bias": -6.89,
+        "mae": 13.84,
+        "within": 0.5909
+      },
+      {
+        "key": "Cystoscopy",
+        "n": 43,
+        "mean_booked": 30.0,
+        "mean_actual": 35.6,
+        "bias": 5.6,
+        "mae": 6.02,
+        "within": 0.9767
+      },
+      {
+        "key": "Prostate resection",
+        "n": 41,
+        "mean_booked": 94.02,
+        "mean_actual": 96.32,
+        "bias": 2.29,
+        "mae": 12.63,
+        "within": 0.6829
+      },
+      {
+        "key": "Hip fracture repair",
+        "n": 37,
+        "mean_booked": 105.0,
+        "mean_actual": 104.65,
+        "bias": -0.35,
+        "mae": 14.68,
+        "within": 0.6757
+      },
+      {
+        "key": "Hysterectomy",
+        "n": 32,
+        "mean_booked": 145.31,
+        "mean_actual": 120.12,
+        "bias": -25.19,
+        "mae": 31.94,
+        "within": 0.375
+      },
+      {
+        "key": "Total knee replacement",
+        "n": 31,
+        "mean_booked": 147.58,
+        "mean_actual": 139.9,
+        "bias": -7.68,
+        "mae": 27.1,
+        "within": 0.3226
+      },
+      {
+        "key": "ACL repair",
+        "n": 30,
+        "mean_booked": 128.0,
+        "mean_actual": 137.87,
+        "bias": 9.87,
+        "mae": 33.67,
+        "within": 0.4667
+      },
+      {
+        "key": "Carpal tunnel release",
+        "n": 30,
+        "mean_booked": 45.0,
+        "mean_actual": 39.17,
+        "bias": -5.83,
+        "mae": 6.7,
+        "within": 1.0
+      },
+      {
+        "key": "Colon resection",
+        "n": 29,
+        "mean_booked": 135.0,
+        "mean_actual": 182.9,
+        "bias": 47.9,
+        "mae": 51.55,
+        "within": 0.1724
+      }
+    ]
+  },
+  "estimates": [
+    {
+      "surgeon": "S01",
+      "procedure": "ACL repair",
+      "service": "Orthopedics",
+      "n": 8,
+      "estimate_minutes": 130.0,
+      "mean_booked_minutes": 150.0
+    },
+    {
+      "surgeon": "S01",
+      "procedure": "Carpal tunnel release",
+      "service": "Orthopedics",
+      "n": 11,
+      "estimate_minutes": 37.0,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S01",
+      "procedure": "Knee arthroscopy",
+      "service": "Orthopedics",
+      "n": 17,
+      "estimate_minutes": 74.0,
+      "mean_booked_minutes": 91.8
+    },
+    {
+      "surgeon": "S01",
+      "procedure": "Total knee replacement",
+      "service": "Orthopedics",
+      "n": 8,
+      "estimate_minutes": 130.0,
+      "mean_booked_minutes": 174.4
+    },
+    {
+      "surgeon": "S02",
+      "procedure": "ACL repair",
+      "service": "Orthopedics",
+      "n": 16,
+      "estimate_minutes": 118.0,
+      "mean_booked_minutes": 120.0
+    },
+    {
+      "surgeon": "S02",
+      "procedure": "Carpal tunnel release",
+      "service": "Orthopedics",
+      "n": 11,
+      "estimate_minutes": 39.0,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S02",
+      "procedure": "Knee arthroscopy",
+      "service": "Orthopedics",
+      "n": 18,
+      "estimate_minutes": 73.5,
+      "mean_booked_minutes": 75.0
+    },
+    {
+      "surgeon": "S02",
+      "procedure": "Total knee replacement",
+      "service": "Orthopedics",
+      "n": 19,
+      "estimate_minutes": 134.0,
+      "mean_booked_minutes": 138.9
+    },
+    {
+      "surgeon": "S03",
+      "procedure": "ACL repair",
+      "service": "Orthopedics",
+      "n": 6,
+      "estimate_minutes": 113.0,
+      "mean_booked_minutes": 120.0
+    },
+    {
+      "surgeon": "S03",
+      "procedure": "Carpal tunnel release",
+      "service": "Orthopedics",
+      "n": 8,
+      "estimate_minutes": 39.5,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S03",
+      "procedure": "Knee arthroscopy",
+      "service": "Orthopedics",
+      "n": 9,
+      "estimate_minutes": 71.0,
+      "mean_booked_minutes": 75.0
+    },
+    {
+      "surgeon": "S03",
+      "procedure": "Total knee replacement",
+      "service": "Orthopedics",
+      "n": 4,
+      "estimate_minutes": 162.5,
+      "mean_booked_minutes": 135.0
+    },
+    {
+      "surgeon": "S04",
+      "procedure": "Appendectomy",
+      "service": "General Surgery",
+      "n": 15,
+      "estimate_minutes": 58.0,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S04",
+      "procedure": "Colon resection",
+      "service": "General Surgery",
+      "n": 5,
+      "estimate_minutes": 170.0,
+      "mean_booked_minutes": 177.0
+    },
+    {
+      "surgeon": "S04",
+      "procedure": "Inguinal hernia repair",
+      "service": "General Surgery",
+      "n": 13,
+      "estimate_minutes": 66.0,
+      "mean_booked_minutes": 69.2
+    },
+    {
+      "surgeon": "S04",
+      "procedure": "Laparoscopic cholecystectomy",
+      "service": "General Surgery",
+      "n": 10,
+      "estimate_minutes": 83.5,
+      "mean_booked_minutes": 84.0
+    },
+    {
+      "surgeon": "S05",
+      "procedure": "Appendectomy",
+      "service": "General Surgery",
+      "n": 12,
+      "estimate_minutes": 68.0,
+      "mean_booked_minutes": 43.8
+    },
+    {
+      "surgeon": "S05",
+      "procedure": "Colon resection",
+      "service": "General Surgery",
+      "n": 9,
+      "estimate_minutes": 208.0,
+      "mean_booked_minutes": 111.7
+    },
+    {
+      "surgeon": "S05",
+      "procedure": "Inguinal hernia repair",
+      "service": "General Surgery",
+      "n": 12,
+      "estimate_minutes": 84.5,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S05",
+      "procedure": "Laparoscopic cholecystectomy",
+      "service": "General Surgery",
+      "n": 23,
+      "estimate_minutes": 102.0,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S06",
+      "procedure": "Appendectomy",
+      "service": "General Surgery",
+      "n": 11,
+      "estimate_minutes": 63.0,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S06",
+      "procedure": "Colon resection",
+      "service": "General Surgery",
+      "n": 15,
+      "estimate_minutes": 168.0,
+      "mean_booked_minutes": 135.0
+    },
+    {
+      "surgeon": "S06",
+      "procedure": "Inguinal hernia repair",
+      "service": "General Surgery",
+      "n": 20,
+      "estimate_minutes": 67.0,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S06",
+      "procedure": "Laparoscopic cholecystectomy",
+      "service": "General Surgery",
+      "n": 17,
+      "estimate_minutes": 82.0,
+      "mean_booked_minutes": 67.9
+    },
+    {
+      "surgeon": "S07",
+      "procedure": "Cystoscopy",
+      "service": "Urology",
+      "n": 24,
+      "estimate_minutes": 35.5,
+      "mean_booked_minutes": 30.0
+    },
+    {
+      "surgeon": "S07",
+      "procedure": "Prostate resection",
+      "service": "Urology",
+      "n": 19,
+      "estimate_minutes": 94.0,
+      "mean_booked_minutes": 93.2
+    },
+    {
+      "surgeon": "S07",
+      "procedure": "Ureteroscopy",
+      "service": "Urology",
+      "n": 26,
+      "estimate_minutes": 67.5,
+      "mean_booked_minutes": 72.1
+    },
+    {
+      "surgeon": "S08",
+      "procedure": "Cystoscopy",
+      "service": "Urology",
+      "n": 19,
+      "estimate_minutes": 34.0,
+      "mean_booked_minutes": 30.0
+    },
+    {
+      "surgeon": "S08",
+      "procedure": "Prostate resection",
+      "service": "Urology",
+      "n": 22,
+      "estimate_minutes": 105.0,
+      "mean_booked_minutes": 94.8
+    },
+    {
+      "surgeon": "S08",
+      "procedure": "Ureteroscopy",
+      "service": "Urology",
+      "n": 20,
+      "estimate_minutes": 70.5,
+      "mean_booked_minutes": 72.0
+    },
+    {
+      "surgeon": "S09",
+      "procedure": "Dilation and curettage",
+      "service": "Gynecology",
+      "n": 26,
+      "estimate_minutes": 31.5,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S09",
+      "procedure": "Hysterectomy",
+      "service": "Gynecology",
+      "n": 13,
+      "estimate_minutes": 127.0,
+      "mean_booked_minutes": 182.3
+    },
+    {
+      "surgeon": "S09",
+      "procedure": "Laparoscopy",
+      "service": "Gynecology",
+      "n": 18,
+      "estimate_minutes": 62.5,
+      "mean_booked_minutes": 95.0
+    },
+    {
+      "surgeon": "S10",
+      "procedure": "Dilation and curettage",
+      "service": "Gynecology",
+      "n": 25,
+      "estimate_minutes": 29.0,
+      "mean_booked_minutes": 30.0
+    },
+    {
+      "surgeon": "S10",
+      "procedure": "Hysterectomy",
+      "service": "Gynecology",
+      "n": 19,
+      "estimate_minutes": 117.0,
+      "mean_booked_minutes": 120.0
+    },
+    {
+      "surgeon": "S10",
+      "procedure": "Laparoscopy",
+      "service": "Gynecology",
+      "n": 28,
+      "estimate_minutes": 66.5,
+      "mean_booked_minutes": 60.5
+    },
+    {
+      "surgeon": "S11",
+      "procedure": "Sinus surgery",
+      "service": "ENT",
+      "n": 26,
+      "estimate_minutes": 90.0,
+      "mean_booked_minutes": 90.0
+    },
+    {
+      "surgeon": "S11",
+      "procedure": "Tonsillectomy",
+      "service": "ENT",
+      "n": 38,
+      "estimate_minutes": 52.0,
+      "mean_booked_minutes": 45.0
+    },
+    {
+      "surgeon": "S11",
+      "procedure": "Tympanostomy tubes",
+      "service": "ENT",
+      "n": 35,
+      "estimate_minutes": 30.0,
+      "mean_booked_minutes": 30.0
+    },
+    {
+      "surgeon": "S12",
+      "procedure": "Sinus surgery",
+      "service": "ENT",
+      "n": 38,
+      "estimate_minutes": 91.0,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S12",
+      "procedure": "Tonsillectomy",
+      "service": "ENT",
+      "n": 47,
+      "estimate_minutes": 50.0,
+      "mean_booked_minutes": 30.0
+    },
+    {
+      "surgeon": "S12",
+      "procedure": "Tympanostomy tubes",
+      "service": "ENT",
+      "n": 39,
+      "estimate_minutes": 30.0,
+      "mean_booked_minutes": 15.0
+    },
+    {
+      "surgeon": "S13",
+      "procedure": "Appendectomy",
+      "service": "General Surgery",
+      "n": 22,
+      "estimate_minutes": 63.5,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S13",
+      "procedure": "Laparotomy",
+      "service": "General Surgery",
+      "n": 21,
+      "estimate_minutes": 140.0,
+      "mean_booked_minutes": 150.0
+    },
+    {
+      "surgeon": "S14",
+      "procedure": "Fracture fixation",
+      "service": "Orthopedics",
+      "n": 20,
+      "estimate_minutes": 108.0,
+      "mean_booked_minutes": 109.5
+    },
+    {
+      "surgeon": "S14",
+      "procedure": "Hip fracture repair",
+      "service": "Orthopedics",
+      "n": 16,
+      "estimate_minutes": 106.5,
+      "mean_booked_minutes": 105.0
+    },
+    {
+      "surgeon": "S15",
+      "procedure": "Appendectomy",
+      "service": "General Surgery",
+      "n": 24,
+      "estimate_minutes": 60.0,
+      "mean_booked_minutes": 60.0
+    },
+    {
+      "surgeon": "S15",
+      "procedure": "Laparotomy",
+      "service": "General Surgery",
+      "n": 26,
+      "estimate_minutes": 140.5,
+      "mean_booked_minutes": 150.0
+    },
+    {
+      "surgeon": "S16",
+      "procedure": "Fracture fixation",
+      "service": "Orthopedics",
+      "n": 30,
+      "estimate_minutes": 101.0,
+      "mean_booked_minutes": 108.5
+    },
+    {
+      "surgeon": "S16",
+      "procedure": "Hip fracture repair",
+      "service": "Orthopedics",
+      "n": 21,
+      "estimate_minutes": 96.0,
+      "mean_booked_minutes": 105.0
+    }
+  ],
+  "backtest": {
+    "note": "The better estimate is the median of earlier actual durations for the surgeon and procedure (then the service and procedure, then the service). It is a simple planning aid, not a validated model.",
+    "n": 941,
+    "no_history": 20,
+    "booked": {
+      "key": "booked",
+      "n": 941,
+      "mean_booked": 75.38,
+      "mean_actual": 81.04,
+      "bias": 5.66,
+      "mae": 18.44,
+      "within": 0.5685
+    },
+    "better_estimate": {
+      "key": "better estimate",
+      "n": 941,
+      "mean_booked": 79.25,
+      "mean_actual": 81.04,
+      "bias": 1.79,
+      "mae": 14.19,
+      "within": 0.7279
+    },
+    "mae_gain": 0.2305,
+    "basis": {
+      "surgeon+procedure": 796,
+      "service+procedure": 96,
+      "service": 49
+    }
+  },
+  "rules": {
+    "OR001": {
+      "title": "Times out of order",
+      "severity": "error",
+      "left_out": true,
+      "flags": 4
+    },
+    "OR002": {
+      "title": "Cases overlap in one room",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 3
+    },
+    "OR003": {
+      "title": "Surgeon in two rooms at once",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 3
+    },
+    "OR004": {
+      "title": "Times missing for a completed case",
+      "severity": "error",
+      "left_out": false,
+      "flags": 4
+    },
+    "OR005": {
+      "title": "Cancelled case has an in-room time",
+      "severity": "error",
+      "left_out": true,
+      "flags": 3
+    },
+    "OR006": {
+      "title": "Case duration outlier",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 4
+    },
+    "OR007": {
+      "title": "Block has no owner",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 2
+    },
+    "OR008": {
+      "title": "Outside staffed hours, no emergency flag",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 3
+    },
+    "OR009": {
+      "title": "Duplicate case id",
+      "severity": "warning",
+      "left_out": true,
+      "flags": 4
+    },
+    "OR010": {
+      "title": "Date after the as-of date",
+      "severity": "error",
+      "left_out": true,
+      "flags": 3
+    },
+    "OR011": {
+      "title": "Value could not be read",
+      "severity": "error",
+      "left_out": false,
+      "flags": 4
+    },
+    "OR012": {
+      "title": "Case type not recognized",
+      "severity": "warning",
+      "left_out": false,
+      "flags": 3
+    }
+  },
+  "flags": [
+    {
+      "id": "OR001-001",
+      "rule": "OR001",
+      "title": "Times out of order",
+      "severity": "error",
+      "source": "cases",
+      "line": 19,
+      "subject": "C000018",
+      "message": "close is before incision; left out of timing metrics"
+    },
+    {
+      "id": "OR001-002",
+      "rule": "OR001",
+      "title": "Times out of order",
+      "severity": "error",
+      "source": "cases",
+      "line": 260,
+      "subject": "C000258",
+      "message": "out_of_room is before close; left out of timing metrics"
+    },
+    {
+      "id": "OR001-003",
+      "rule": "OR001",
+      "title": "Times out of order",
+      "severity": "error",
+      "source": "cases",
+      "line": 410,
+      "subject": "C000407",
+      "message": "incision is before in_room; left out of timing metrics"
+    },
+    {
+      "id": "OR001-004",
+      "rule": "OR001",
+      "title": "Times out of order",
+      "severity": "error",
+      "source": "cases",
+      "line": 670,
+      "subject": "C000666",
+      "message": "incision is before in_room; left out of timing metrics"
+    },
+    {
+      "id": "OR002-001",
+      "rule": "OR002",
+      "title": "Cases overlap in one room",
+      "severity": "warning",
+      "source": "cases",
+      "line": 358,
+      "subject": "C000355",
+      "message": "in room 10:45 while C000348 is in OR1 until 11:00"
+    },
+    {
+      "id": "OR002-002",
+      "rule": "OR002",
+      "title": "Cases overlap in one room",
+      "severity": "warning",
+      "source": "cases",
+      "line": 695,
+      "subject": "C000691",
+      "message": "in room 12:46 while C000683 is in OR5 until 13:01"
+    },
+    {
+      "id": "OR002-003",
+      "rule": "OR002",
+      "title": "Cases overlap in one room",
+      "severity": "warning",
+      "source": "cases",
+      "line": 842,
+      "subject": "C000838",
+      "message": "in room 09:52 while C000832 is in OR2 until 10:07"
+    },
+    {
+      "id": "OR003-001",
+      "rule": "OR003",
+      "title": "Surgeon in two rooms at once",
+      "severity": "warning",
+      "source": "cases",
+      "line": 133,
+      "subject": "C000132",
+      "message": "S05 is in OR2 at 13:36 and in OR4 (C000133) until 14:48"
+    },
+    {
+      "id": "OR003-002",
+      "rule": "OR003",
+      "title": "Surgeon in two rooms at once",
+      "severity": "warning",
+      "source": "cases",
+      "line": 281,
+      "subject": "C000279",
+      "message": "S08 is in OR2 at 08:04 and in OR3 (C000280) until 09:08"
+    },
+    {
+      "id": "OR003-003",
+      "rule": "OR003",
+      "title": "Surgeon in two rooms at once",
+      "severity": "warning",
+      "source": "cases",
+      "line": 762,
+      "subject": "C000758",
+      "message": "S07 is in OR4 at 07:30 and in OR3 (C000757) until 08:36"
+    },
+    {
+      "id": "OR004-001",
+      "rule": "OR004",
+      "title": "Times missing for a completed case",
+      "severity": "error",
+      "source": "cases",
+      "line": 184,
+      "subject": "C000183",
+      "message": "completed case is missing incision"
+    },
+    {
+      "id": "OR004-002",
+      "rule": "OR004",
+      "title": "Times missing for a completed case",
+      "severity": "error",
+      "source": "cases",
+      "line": 221,
+      "subject": "C000219",
+      "message": "completed case is missing out_of_room"
+    },
+    {
+      "id": "OR004-003",
+      "rule": "OR004",
+      "title": "Times missing for a completed case",
+      "severity": "error",
+      "source": "cases",
+      "line": 365,
+      "subject": "C000362",
+      "message": "completed case is missing in_room"
+    },
+    {
+      "id": "OR004-004",
+      "rule": "OR004",
+      "title": "Times missing for a completed case",
+      "severity": "error",
+      "source": "cases",
+      "line": 398,
+      "subject": "C000395",
+      "message": "completed case is missing close"
+    },
+    {
+      "id": "OR005-001",
+      "rule": "OR005",
+      "title": "Cancelled case has an in-room time",
+      "severity": "error",
+      "source": "cases",
+      "line": 649,
+      "subject": "C000645",
+      "message": "cancelled but in_room is 14:07; left out of timing metrics"
+    },
+    {
+      "id": "OR005-002",
+      "rule": "OR005",
+      "title": "Cancelled case has an in-room time",
+      "severity": "error",
+      "source": "cases",
+      "line": 671,
+      "subject": "C000667",
+      "message": "cancelled but in_room is 12:37; left out of timing metrics"
+    },
+    {
+      "id": "OR005-003",
+      "rule": "OR005",
+      "title": "Cancelled case has an in-room time",
+      "severity": "error",
+      "source": "cases",
+      "line": 957,
+      "subject": "C000953",
+      "message": "cancelled but in_room is 14:07; left out of timing metrics"
+    },
+    {
+      "id": "OR006-001",
+      "rule": "OR006",
+      "title": "Case duration outlier",
+      "severity": "warning",
+      "source": "cases",
+      "line": 88,
+      "subject": "C000087",
+      "message": "605 min is over the 600 min ceiling"
+    },
+    {
+      "id": "OR006-002",
+      "rule": "OR006",
+      "title": "Case duration outlier",
+      "severity": "warning",
+      "source": "cases",
+      "line": 424,
+      "subject": "C000420",
+      "message": "605 min is over the 600 min ceiling"
+    },
+    {
+      "id": "OR006-003",
+      "rule": "OR006",
+      "title": "Case duration outlier",
+      "severity": "warning",
+      "source": "cases",
+      "line": 793,
+      "subject": "C000789",
+      "message": "4 min is under the 10 min floor"
+    },
+    {
+      "id": "OR006-004",
+      "rule": "OR006",
+      "title": "Case duration outlier",
+      "severity": "warning",
+      "source": "cases",
+      "line": 896,
+      "subject": "C000892",
+      "message": "4 min is under the 10 min floor"
+    },
+    {
+      "id": "OR007-001",
+      "rule": "OR007",
+      "title": "Block has no owner",
+      "severity": "warning",
+      "source": "blocks",
+      "line": 42,
+      "subject": "OR5 2026-09-11",
+      "message": "block row has no owner"
+    },
+    {
+      "id": "OR007-002",
+      "rule": "OR007",
+      "title": "Block has no owner",
+      "severity": "warning",
+      "source": "blocks",
+      "line": 57,
+      "subject": "OR5 2026-10-01",
+      "message": "block row has no owner"
+    },
+    {
+      "id": "OR008-001",
+      "rule": "OR008",
+      "title": "Outside staffed hours, no emergency flag",
+      "severity": "warning",
+      "source": "cases",
+      "line": 194,
+      "subject": "C000193",
+      "message": "in room at Sat 08:10, outside staffed hours, case type is elective"
+    },
+    {
+      "id": "OR008-002",
+      "rule": "OR008",
+      "title": "Outside staffed hours, no emergency flag",
+      "severity": "warning",
+      "source": "cases",
+      "line": 543,
+      "subject": "C000539",
+      "message": "in room at Tue 16:45, outside staffed hours, case type is add-on"
+    },
+    {
+      "id": "OR008-003",
+      "rule": "OR008",
+      "title": "Outside staffed hours, no emergency flag",
+      "severity": "warning",
+      "source": "cases",
+      "line": 718,
+      "subject": "C000714",
+      "message": "in room at Sun 10:10, outside staffed hours, case type is elective"
+    },
+    {
+      "id": "OR009-001",
+      "rule": "OR009",
+      "title": "Duplicate case id",
+      "severity": "warning",
+      "source": "cases",
+      "line": 210,
+      "subject": "C000208",
+      "message": "case id already used on line 209; this row is left out"
+    },
+    {
+      "id": "OR009-002",
+      "rule": "OR009",
+      "title": "Duplicate case id",
+      "severity": "warning",
+      "source": "cases",
+      "line": 355,
+      "subject": "C000352",
+      "message": "case id already used on line 354; this row is left out"
+    },
+    {
+      "id": "OR009-003",
+      "rule": "OR009",
+      "title": "Duplicate case id",
+      "severity": "warning",
+      "source": "cases",
+      "line": 419,
+      "subject": "C000415",
+      "message": "case id already used on line 418; this row is left out"
+    },
+    {
+      "id": "OR009-004",
+      "rule": "OR009",
+      "title": "Duplicate case id",
+      "severity": "warning",
+      "source": "cases",
+      "line": 1010,
+      "subject": "C001005",
+      "message": "case id already used on line 1009; this row is left out"
+    },
+    {
+      "id": "OR010-001",
+      "rule": "OR010",
+      "title": "Date after the as-of date",
+      "severity": "error",
+      "source": "cases",
+      "line": 1032,
+      "subject": "C001027",
+      "message": "date 2026-10-19 is after the as-of date 2026-10-15; this row is left out"
+    },
+    {
+      "id": "OR010-002",
+      "rule": "OR010",
+      "title": "Date after the as-of date",
+      "severity": "error",
+      "source": "cases",
+      "line": 1033,
+      "subject": "C001028",
+      "message": "date 2026-10-20 is after the as-of date 2026-10-15; this row is left out"
+    },
+    {
+      "id": "OR010-003",
+      "rule": "OR010",
+      "title": "Date after the as-of date",
+      "severity": "error",
+      "source": "cases",
+      "line": 1034,
+      "subject": "C001029",
+      "message": "date 2026-10-22 is after the as-of date 2026-10-15; this row is left out"
+    },
+    {
+      "id": "OR011-001",
+      "rule": "OR011",
+      "title": "Value could not be read",
+      "severity": "error",
+      "source": "cases",
+      "line": 131,
+      "subject": "C000130",
+      "message": "could not read: out_of_room"
+    },
+    {
+      "id": "OR011-002",
+      "rule": "OR011",
+      "title": "Value could not be read",
+      "severity": "error",
+      "source": "cases",
+      "line": 180,
+      "subject": "C000179",
+      "message": "could not read: in_room"
+    },
+    {
+      "id": "OR011-003",
+      "rule": "OR011",
+      "title": "Value could not be read",
+      "severity": "error",
+      "source": "cases",
+      "line": 241,
+      "subject": "C000239",
+      "message": "could not read: date"
+    },
+    {
+      "id": "OR011-004",
+      "rule": "OR011",
+      "title": "Value could not be read",
+      "severity": "error",
+      "source": "cases",
+      "line": 763,
+      "subject": "C000759",
+      "message": "could not read: booked_minutes"
+    },
+    {
+      "id": "OR012-001",
+      "rule": "OR012",
+      "title": "Case type not recognized",
+      "severity": "warning",
+      "source": "cases",
+      "line": 85,
+      "subject": "C000084",
+      "message": "case type not recognized, treated as elective"
+    },
+    {
+      "id": "OR012-002",
+      "rule": "OR012",
+      "title": "Case type not recognized",
+      "severity": "warning",
+      "source": "cases",
+      "line": 125,
+      "subject": "C000124",
+      "message": "case type not recognized, treated as elective"
+    },
+    {
+      "id": "OR012-003",
+      "rule": "OR012",
+      "title": "Case type not recognized",
+      "severity": "warning",
+      "source": "cases",
+      "line": 480,
+      "subject": "C000476",
+      "message": "case type not recognized, treated as elective"
+    }
+  ]
+}
