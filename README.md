@@ -1,5 +1,7 @@
 # or-util
 
+[![ci](https://github.com/chasebuilds/or-util/actions/workflows/ci.yml/badge.svg)](https://github.com/chasebuilds/or-util/actions) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green)
+
 Operating room (perioperative) analytics for hospital analysts. Feed it a CSV of OR cases and,
 optionally, a block schedule. It reports block utilization (in-block minutes plus a turnover
 credit over allocated block minutes, with released and unreleased blocks counted separately),
@@ -10,11 +12,30 @@ procedure. It also builds a simple better estimate, the median of earlier cases 
 surgeon and procedure (falling back to the service), and back-tests it against the booked
 durations. It flags rows that look wrong so you can review them before you trust a number.
 
+**Who it's for:** perioperative services leaders and OR analysts who need to see how block time, room time and case-duration estimates are being used.
+
 **All data in this repository is synthetic.** The demo cases are produced by a seeded
 generator in the repo. They describe no real patient, hospital or health system, and no
 protected health information (PHI) is used, stored or needed. Surgeons are fictional codes
 (S01, S02, ...), cases have no patient fields at all, and the case ids are made-up counters. Do
 not put real patient data into the demo folders, an issue or a pull request.
+
+![Overview of the OR utilization report, light theme](docs/overview-light.png)
+
+![Block time by owner and by room, dark theme](docs/blocks-dark.png)
+
+[Live example report](https://chasebuilds.github.io/or-util/example-report.html) (the committed demo, rendered from synthetic data).
+
+## What it answers
+
+Numbers below are from the committed synthetic demo.
+
+- How much of the staffed day are rooms in use? Room utilization 45.3% (OR2 highest at 57.6%, OR6 lowest at 32.1%).
+- How much allocated block time gets used? Block utilization 63.0% (1,096.4 of 1,740.0 allocated hours used).
+- Do first cases start on time? 84.7% (199 of 235) within a 5 minute grace.
+- How long are turnovers, and how much overtime is there? Median turnover 35.0 min; 1,557 overtime minutes on 26 room-days.
+- How often are cases cancelled the same day? 6.2% (56 of 896).
+- Are booked durations close? 57% within 15 minutes; a simple better estimate changes mean absolute error by -23.1%.
 
 - Stdlib only at runtime (Python 3.11+). No numpy, no pandas.
 - Outputs: text, JSON, CSV, and a self-contained HTML report (no CDN, no external assets).

@@ -19,7 +19,8 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 FLAT = " ".join(README.split())
 
 ALLOWED_URLS: set[str] = set()
-ALLOWED_PREFIXES = ("https://github.com/chasebuilds/",)
+ALLOWED_PREFIXES = ("https://github.com/chasebuilds/", "https://img.shields.io/",
+                    "https://chasebuilds.github.io/")
 
 
 @pytest.fixture(scope="module")
