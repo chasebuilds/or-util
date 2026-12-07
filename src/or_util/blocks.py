@@ -121,7 +121,8 @@ def block_days(expanded: list[tuple[Block, date]], cases: Iterable[Case],
                     n += 1
                 mine += inside
                 nxt = items[i + 1] if i + 1 < len(items) else None
-                if (nxt is not None and bs <= c.out_room < be  # type: ignore[operator]
+                if (nxt is not None and _owns(b.owner, nxt)
+                        and bs <= c.out_room < be  # type: ignore[operator]
                         and nxt.in_room < be):  # type: ignore[operator]
                     gap = minutes(c.out_room, nxt.in_room)  # type: ignore[arg-type]
                     credit += max(0.0, min(pol.turnover_credit, gap, minutes(c.out_room, be)))  # type: ignore[arg-type]
@@ -132,9 +133,16 @@ def block_days(expanded: list[tuple[Block, date]], cases: Iterable[Case],
     return out
 
 
+def excluded(d: BlockDay, pol: Policy) -> bool:
+    """Left out of the utilization denominator: unowned blocks, and blocks released on time
+    (or released with no deadline) unless count_released is set. A late release stays in."""
+    if d.status == "unowned":
+        return True
+    return d.status in ("released on time", "released") and not pol.count_released
+
+
 def summarize(key: str, days: list[BlockDay], pol: Policy) -> BlockSummary:
-    counted = [d for d in days if d.status != "unowned" and (
-        pol.count_released or not d.status.startswith("released"))]
+    counted = [d for d in days if not excluded(d, pol)]
     alloc = sum(d.allocated for d in counted)
     used = sum(d.used for d in counted)
     return BlockSummary(

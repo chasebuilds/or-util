@@ -130,6 +130,10 @@ def _nc(i: int, left: int = 1) -> str:
     return "" if i < left else ' class="n"'
 
 
+def _th(label: str, attrs: str = "") -> str:
+    return f'<th scope="col"{attrs}>{_e(label)}</th>'
+
+
 def _tile(k: str, v: str, hi: bool = False) -> str:
     return (f'<div class="tile{" hi" if hi else ""}"><div class="k">{_e(k)}</div>'
             f'<div class="v">{_e(v)}</div></div>')
@@ -155,7 +159,7 @@ def _tiles(an: Analysis) -> str:
 
 
 def _table(headers: list[str], rows: list[list[str]], first_left: int = 1) -> str:
-    head = "".join(f"<th{_nc(i, first_left)}>{_e(h)}</th>" for i, h in enumerate(headers))
+    head = "".join(_th(h, _nc(i, first_left)) for i, h in enumerate(headers))
     body = "".join("<tr>" + "".join(f"<td{_nc(i, first_left)}>{_e(c)}</td>"
                                     for i, c in enumerate(r)) + "</tr>" for r in rows)
     return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead>'
@@ -197,8 +201,9 @@ def _rule_table(an: Analysis) -> str:
         rows.append(f'<tr><td class="mono">{rule}</td><td>{_e(title)}</td>'
                     f'<td><span class="sev {sev}">{sev}</span></td><td>{ign}</td>'
                     f'<td class="n">{n}</td></tr>')
-    return ('<div class="scroll"><table><thead><tr><th>Rule</th><th>What</th><th>Severity</th>'
-            '<th>Case left out</th><th class="n">Flags</th></tr></thead>'
+    head = "".join(_th(h) for h in ("Rule", "What", "Severity", "Case left out")) + _th(
+        "Flags", ' class="n"')
+    return (f'<div class="scroll"><table><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
@@ -212,9 +217,9 @@ def _flag_table(an: Analysis) -> str:
         f'<td>{_e(RULES[f.rule][0])}</td><td class="mono">{f.source}:{f.row}</td>'
         f'<td class="mono">{_e(f.subject)}</td><td class="detail">{_e(f.message)}</td></tr>'
         for f in an.flags)
+    head = "".join(_th(h) for h in ("ID", "Severity", "Flag", "Line", "Subject", "Detail"))
     return (f'<div class="filters" id="rfilter">{buttons}</div><div class="scroll">'
-            '<table id="flagtable"><thead><tr><th>ID</th><th>Severity</th><th>Flag</th>'
-            '<th>Line</th><th>Subject</th><th>Detail</th></tr>'
+            f'<table id="flagtable"><thead><tr>{head}</tr>'
             f'</thead><tbody>{rows}</tbody></table></div>')
 
 
@@ -227,7 +232,7 @@ def _accuracy_table(an: Analysis) -> str:
             cells = acc_row(a, an.policy.within_minutes)
             rows.append(f'<tr data-d="{k}"><td>{_e(cells[0])}</td>' + "".join(
                 f'<td class="n">{_e(c)}</td>' for c in cells[1:]) + "</tr>")
-    head = "".join(f"<th{_nc(i)}>{_e(h) or 'Group'}</th>" for i, h in enumerate(ACC_HEADERS))
+    head = "".join(_th(h or "Group", _nc(i)) for i, h in enumerate(ACC_HEADERS))
     return (f'<div class="filters" id="afilter">{buttons}</div><div class="scroll">'
             f'<table id="atable"><thead><tr>{head}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
@@ -304,8 +309,8 @@ each room-day with a case or a block. First case on time means in-room within
 <p class="note">{c.same_day:,} of {c.booked:,} booked cases ({pct(c.rate)}).</p>{reasons}</div>
 </section>
 <section id="blocks"><div class="panel"><h2>Block time by owner</h2>
-<p class="note">{_e(status)} Released time is
-{"counted" if p.count_released else "not counted"} in utilization.</p>
+<p class="note">{_e(status)} Time released before the deadline is
+{"counted" if p.count_released else "not counted"} in utilization; a late release stays in.</p>
 {_table(BLOCK_HEADERS, block_rows([*an.block_owners, an.block_all]))}</div>
 <div class="panel"><h2>Block time by room</h2>
 {_table(["Room", *BLOCK_HEADERS[1:]], block_rows(an.block_rooms))}</div></section>

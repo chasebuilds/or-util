@@ -47,3 +47,15 @@ def staffed_day(day: date, pol: Policy) -> bool:
 def overlap(a: tuple[datetime, datetime], b: tuple[datetime, datetime]) -> float:
     """Minutes the two intervals share (0 when they do not touch)."""
     return max(0.0, minutes(max(a[0], b[0]), min(a[1], b[1])))
+
+
+def covered(ivs: list[tuple[datetime, datetime]], lo: datetime, hi: datetime) -> float:
+    """Minutes of [lo, hi] covered by at least one interval. Overlapping cases (OR002) count
+    once, so a room is never more than 100% in use."""
+    total, end = 0.0, lo
+    for a, b in sorted(ivs):
+        a, b = max(a, end), min(b, hi)
+        if b > a:
+            total += minutes(a, b)
+            end = b
+    return total

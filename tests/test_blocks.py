@@ -139,6 +139,25 @@ def test_released_blocks_leave_the_denominator_by_default():
     assert an2.block_all.counted_days == 2 and an2.block_all.allocated == 960
 
 
+def test_late_release_stays_in_the_denominator():
+    b = Builder()
+    b.block(released=D0 - timedelta(days=2), release_days=7)
+    b.block(room="OR2", released=D0 - timedelta(days=3))  # no deadline: treated as on time
+    an = b.run()
+    assert an.block_all.late == 1 and an.block_all.counted_days == 1
+    assert an.block_all.allocated == 480 and an.block_all.utilization == 0
+
+
+def test_no_credit_for_the_gap_before_another_services_case():
+    b = Builder()
+    b.block()
+    b.case(io=("08:00", "09:00"))
+    b.case(io=("09:20", "10:00"), service="Urology", surgeon="S09")
+    b.case(io=("10:20", "11:00"))
+    (d,) = days_of(b)
+    assert d.credit == 0 and d.in_block == 100 and d.other == 40
+
+
 def test_unowned_never_counts():
     b = Builder()
     b.block(owner="")

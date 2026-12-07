@@ -5,10 +5,10 @@ Synthetic data only. Flags are for review. Measures are modeled on common periop
 Summary
   Cases read / used                        1,033 / 1,025
   Cases with in-room times                 961
-  Block days                               260 (226 counted)
-  Room utilization (staffed day)           45.3%
-  Block utilization                        63.0%
-  First-case on-time starts (grace 5 min)  84.7% (199 of 235)
+  Block days                               260 (233 counted)
+  Room utilization (staffed day)           45.2%
+  Block utilization                        60.9%
+  First-case on-time starts (grace 5 min)  85.0% (198 of 233)
   Turnover, median                         35.0 min (n 591)
   Overtime past staffed end                1,557 min on 26 room-days
   Same-day cancellation rate               6.2% (56 of 896)
@@ -17,26 +17,26 @@ Summary
 
 Rooms (utilization = in-room minutes inside the staffed day / staffed minutes; OT = overtime)
   Room       Room-days  Cases  Utilization  First cases  On time  Turnover med  OT days  OT min
-  OR1               50    117        44.5%           46    84.8%          38.0        1     271
-  OR2               50    148        57.6%           47    89.4%          34.0        9     461
+  OR1               50    117        44.4%           46    84.8%          38.0        1     271
+  OR2               50    148        57.6%           46    91.3%          34.0        9     461
   OR3               50    136        37.5%           46    84.8%          36.0        0       0
   OR4               50    205        54.5%           48    87.5%          32.0        9     623
-  OR5               50    175        45.3%           48    77.1%          35.0        0       0
+  OR5               50    175        45.2%           47    76.6%          35.0        0       0
   OR6               50    141        32.1%            0        -          40.0        7     202
-  All rooms        300    922        45.3%          235    84.7%          35.0       26   1,557
+  All rooms        300    922        45.2%          233    85.0%          35.0       26   1,557
 
-Blocks by owner (turnover credit 30 min; released time not counted in utilization)
+Blocks by owner (turnover credit 30 min; time released on time not counted in utilization, late releases counted)
   Owner            Block-days  Counted  Allocated h  Used h  Utilization  On time  Late  Empty unreleased
   (no owner)                2        0          0.0     0.0            -        0     0                 0
-  ENT                      30       27        216.0   180.1        83.4%        1     2                 0
+  ENT                      30       29        232.0   179.6        77.4%        1     2                 0
   General Surgery          50       46        368.0   266.0        72.3%        4     0                 1
-  Gynecology               59       48        352.0   166.3        47.2%        8     3                 1
-  Orthopedics              50       44        352.0   193.9        55.1%        5     1                 2
+  Gynecology               59       51        372.0   166.3        44.7%        8     3                 1
+  Orthopedics              50       45        360.0   193.9        53.9%        5     1                 2
   S02                      10        9         72.0    46.5        64.5%        1     0                 0
   S07                      10       10         80.0    50.7        63.4%        0     0                 0
-  S11                      19       15        120.0    84.9        70.8%        3     1                 0
-  Urology                  30       27        180.0   108.1        60.0%        3     0                 1
-  All blocks              260      226       1740.0  1096.4        63.0%       25     7                 5
+  S11                      19       16        128.0    84.9        66.3%        3     1                 0
+  Urology                  30       27        180.0   104.1        57.8%        3     0                 1
+  All blocks              260      233       1792.0  1091.9        60.9%       25     7                 5
   Released on time 25, released late 7, unreleased 226 (5 of them empty), no owner 2.
 
 Turnover: 591 gaps, mean 38.0, median 35.0, 90th percentile 53.0 min. 62 gaps over 120 min left out, 3 overlaps left out.

@@ -45,6 +45,21 @@ def test_room_utilization_follows_policy_hours():
     assert b.run(policy(staffed_start=480, staffed_end=720)).room_all.utilization == 0.5
 
 
+def test_room_utilization_counts_overlapping_minutes_once():
+    b = Builder()
+    b.case(io=("08:00", "10:00"))
+    b.case(io=("09:00", "11:00"), surgeon="S02")  # overlaps 09:00 to 10:00 (OR002)
+    an = b.run()
+    assert an.room_all.used_minutes == 180 and an.rooms[0].cases == 2
+
+
+def test_overtime_counts_overlapping_minutes_once():
+    b = Builder()
+    b.case(io=("14:00", "16:30"))
+    b.case(io=("15:00", "16:00"), surgeon="S02")
+    assert b.run().overtime_all.total_minutes == 60
+
+
 def test_room_utilization_per_room_rows_sorted():
     b = Builder()
     b.case(io=("08:00", "09:00"), room="OR2", surgeon="S02")
@@ -78,6 +93,13 @@ def test_first_case_uses_earliest_scheduled_elective_only():
     b.case(sched=("06:00", "07:00"), io=("06:00", "07:00"), ctype="emergency", surgeon="S03")
     f = b.run().first_all
     assert f.n == 1 and f.on_time == 0 and f.mean_late == 30
+
+
+def test_first_case_without_in_room_drops_the_room_day():
+    b = Builder()
+    b.case(sched=("07:30", "08:30"))  # completed but no in-room time (OR004)
+    b.case(sched=("09:00", "10:00"), io=("09:00", "10:00"))
+    assert b.run().first_all.n == 0
 
 
 def test_first_case_skips_cancelled_and_weekends():

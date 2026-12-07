@@ -5,12 +5,12 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 
 from or_util.blocks import BlockDay
 from or_util.model import Case, Policy
 from or_util.stats import mean, median, percentile
-from or_util.timing import at, interval, minutes, overlap, staffed_day
+from or_util.timing import at, covered, interval, minutes, staffed_day
 
 NO_REASON = "(no reason given)"
 
@@ -50,15 +50,15 @@ def room_utilization(cases: list[Case], bdays: list[BlockDay],
     """In-room minutes inside the staffed day over staffed minutes, per room-day that had a
     case or a block on a staffed day."""
     window = pol.staffed_end - pol.staffed_start
-    used: dict[tuple[str, date], float] = defaultdict(float)
-    count: dict[tuple[str, date], int] = defaultdict(int)
+    ivs: dict[tuple[str, date], list[tuple[datetime, datetime]]] = defaultdict(list)
     for c in cases:
         iv = interval(c)
         if iv is None or c.day is None or c.cancelled or not staffed_day(c.day, pol):
             continue
-        key = (c.room, c.day)
-        count[key] += 1
-        used[key] += overlap(iv, (at(c.day, pol.staffed_start), at(c.day, pol.staffed_end)))
+        ivs[(c.room, c.day)].append(iv)
+    count = {k: len(v) for k, v in ivs.items()}
+    used = {k: covered(v, at(k[1], pol.staffed_start), at(k[1], pol.staffed_end))
+            for k, v in ivs.items()}
     days = set(used)
     days |= {(b.room, b.day) for b in bdays if staffed_day(b.day, pol)}
 
@@ -84,15 +84,18 @@ class FirstCase:
 
 def first_case_starts(cases: list[Case], pol: Policy) -> tuple[FirstCase, list[FirstCase]]:
     """First elective case by scheduled start in each staffed room-day; on time when in-room is
-    no later than scheduled start plus the grace minutes."""
+    no later than scheduled start plus the grace minutes. The first case is chosen before
+    in-room times are looked at, so a first case with no in-room time drops its room-day
+    instead of promoting the second case to first."""
     firsts: dict[tuple[str, date], Case] = {}
     for c in cases:
         if (c.day is None or c.cancelled or c.case_type != "elective" or c.sched_start is None
-                or c.in_room is None or not staffed_day(c.day, pol)):
+                or not staffed_day(c.day, pol)):
             continue
         cur = firsts.get((c.room, c.day))
         if cur is None or (c.sched_start, c.row) < (cur.sched_start, cur.row):  # type: ignore[operator]
             firsts[(c.room, c.day)] = c
+    firsts = {k: c for k, c in firsts.items() if c.in_room is not None}
 
     def build(key: str, items: list[Case]) -> FirstCase:
         delays = [minutes(c.sched_start, c.in_room) for c in items]  # type: ignore[arg-type]
@@ -151,15 +154,16 @@ class Overtime:
 def overtime(cases: list[Case], pol: Policy) -> tuple[Overtime, list[Overtime]]:
     """In-room minutes after the staffed end, on staffed days. Emergency cases are left out
     unless the policy includes them."""
-    per: dict[tuple[str, date], float] = defaultdict(float)
+    ivs: dict[tuple[str, date], list[tuple[datetime, datetime]]] = defaultdict(list)
     for c in cases:
         iv = interval(c)
         if iv is None or c.day is None or c.cancelled or not staffed_day(c.day, pol):
             continue
         if c.case_type == "emergency" and not pol.overtime_emergency:
             continue
-        end = at(c.day, pol.staffed_end)
-        per[(c.room, c.day)] += max(0.0, minutes(max(iv[0], end), iv[1])) if iv[1] > end else 0.0
+        ivs[(c.room, c.day)].append(iv)
+    per = {k: covered(v, at(k[1], pol.staffed_end), max(b for _, b in v))
+           for k, v in ivs.items()}
 
     def build(key: str, keys: list[tuple[str, date]]) -> Overtime:
         vals = [per[k] for k in keys]

@@ -148,10 +148,10 @@ def test_better_estimate_example():
 
 def test_demo_totals(demo):
     f, c, bt = demo.first_all, demo.cancel, demo.backtest
-    assert (f.on_time, f.n) == (199, 235) and round(100 * f.rate, 1) == 84.7
+    assert (f.on_time, f.n) == (198, 233) and round(100 * f.rate, 1) == 85.0
     assert (c.same_day, c.booked) == (56, 896) and f"{100 * c.rate:.1f}" == "6.2"
     assert bt.n == 941 and round(bt.booked.mae, 1) == 18.4 and round(bt.model.mae, 1) == 14.2
-    for s in ("199 of 235 first cases started on time, **84.7%**",
+    for s in ("198 of 233 first cases started on time, **85.0%**",
               "56 of 896 booked cases were cancelled the same day, **6.2%**",
               "Over 941 back-tested cases", "**18.4** minutes", "**14.2** minutes"):
         assert s in FLAT, s

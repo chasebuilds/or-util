@@ -38,16 +38,16 @@
       "room_days": 50,
       "cases": 117,
       "staffed_minutes": 24000,
-      "used_minutes": 10681.0,
-      "utilization": 0.445
+      "used_minutes": 10666.0,
+      "utilization": 0.4444
     },
     {
       "room": "OR2",
       "room_days": 50,
       "cases": 148,
       "staffed_minutes": 24000,
-      "used_minutes": 13830.0,
-      "utilization": 0.5763
+      "used_minutes": 13815.0,
+      "utilization": 0.5756
     },
     {
       "room": "OR3",
@@ -70,8 +70,8 @@
       "room_days": 50,
       "cases": 175,
       "staffed_minutes": 24000,
-      "used_minutes": 10868.0,
-      "utilization": 0.4528
+      "used_minutes": 10853.0,
+      "utilization": 0.4522
     },
     {
       "room": "OR6",
@@ -86,18 +86,18 @@
       "room_days": 300,
       "cases": 922,
       "staffed_minutes": 144000,
-      "used_minutes": 65173.0,
-      "utilization": 0.4526
+      "used_minutes": 65128.0,
+      "utilization": 0.4523
     }
   ],
   "blocks": {
     "overall": {
       "key": "All blocks",
       "block_days": 260,
-      "counted_days": 226,
-      "allocated_minutes": 104400.0,
-      "used_minutes": 65786.0,
-      "utilization": 0.6301,
+      "counted_days": 233,
+      "allocated_minutes": 107520.0,
+      "used_minutes": 65516.0,
+      "utilization": 0.6093,
       "other_owner_minutes": 5365.0,
       "released_on_time": 25,
       "released_late": 7,
@@ -125,10 +125,10 @@
       {
         "key": "ENT",
         "block_days": 30,
-        "counted_days": 27,
-        "allocated_minutes": 12960.0,
-        "used_minutes": 10805.0,
-        "utilization": 0.8337,
+        "counted_days": 29,
+        "allocated_minutes": 13920.0,
+        "used_minutes": 10775.0,
+        "utilization": 0.7741,
         "other_owner_minutes": 469.0,
         "released_on_time": 1,
         "released_late": 2,
@@ -155,10 +155,10 @@
       {
         "key": "Gynecology",
         "block_days": 59,
-        "counted_days": 48,
-        "allocated_minutes": 21120.0,
+        "counted_days": 51,
+        "allocated_minutes": 22320.0,
         "used_minutes": 9978.0,
-        "utilization": 0.4724,
+        "utilization": 0.447,
         "other_owner_minutes": 1906.0,
         "released_on_time": 8,
         "released_late": 3,
@@ -170,10 +170,10 @@
       {
         "key": "Orthopedics",
         "block_days": 50,
-        "counted_days": 44,
-        "allocated_minutes": 21120.0,
+        "counted_days": 45,
+        "allocated_minutes": 21600.0,
         "used_minutes": 11635.0,
-        "utilization": 0.5509,
+        "utilization": 0.5387,
         "other_owner_minutes": 890.0,
         "released_on_time": 5,
         "released_late": 1,
@@ -215,10 +215,10 @@
       {
         "key": "S11",
         "block_days": 19,
-        "counted_days": 15,
-        "allocated_minutes": 7200.0,
+        "counted_days": 16,
+        "allocated_minutes": 7680.0,
         "used_minutes": 5094.0,
-        "utilization": 0.7075,
+        "utilization": 0.6633,
         "other_owner_minutes": 887.0,
         "released_on_time": 3,
         "released_late": 1,
@@ -232,8 +232,8 @@
         "block_days": 30,
         "counted_days": 27,
         "allocated_minutes": 10800.0,
-        "used_minutes": 6484.0,
-        "utilization": 0.6004,
+        "used_minutes": 6244.0,
+        "utilization": 0.5781,
         "other_owner_minutes": 408.0,
         "released_on_time": 3,
         "released_late": 0,
@@ -247,10 +247,10 @@
       {
         "key": "OR1",
         "block_days": 50,
-        "counted_days": 44,
-        "allocated_minutes": 21120.0,
+        "counted_days": 45,
+        "allocated_minutes": 21600.0,
         "used_minutes": 11635.0,
-        "utilization": 0.5509,
+        "utilization": 0.5387,
         "other_owner_minutes": 890.0,
         "released_on_time": 5,
         "released_late": 1,
@@ -277,10 +277,10 @@
       {
         "key": "OR3",
         "block_days": 60,
-        "counted_days": 52,
-        "allocated_minutes": 20880.0,
-        "used_minutes": 10557.0,
-        "utilization": 0.5056,
+        "counted_days": 53,
+        "allocated_minutes": 21120.0,
+        "used_minutes": 10317.0,
+        "utilization": 0.4885,
         "other_owner_minutes": 865.0,
         "released_on_time": 7,
         "released_late": 1,
@@ -292,10 +292,10 @@
       {
         "key": "OR4",
         "block_days": 50,
-        "counted_days": 46,
-        "allocated_minutes": 22080.0,
-        "used_minutes": 16634.0,
-        "utilization": 0.7534,
+        "counted_days": 48,
+        "allocated_minutes": 23040.0,
+        "used_minutes": 16604.0,
+        "utilization": 0.7207,
         "other_owner_minutes": 739.0,
         "released_on_time": 2,
         "released_late": 2,
@@ -307,10 +307,10 @@
       {
         "key": "OR5",
         "block_days": 50,
-        "counted_days": 38,
-        "allocated_minutes": 18240.0,
+        "counted_days": 41,
+        "allocated_minutes": 19680.0,
         "used_minutes": 10999.0,
-        "utilization": 0.603,
+        "utilization": 0.5589,
         "other_owner_minutes": 2336.0,
         "released_on_time": 7,
         "released_late": 3,
@@ -331,10 +331,10 @@
     },
     {
       "room": "OR2",
-      "n": 47,
+      "n": 46,
       "on_time": 42,
-      "rate": 0.8936,
-      "mean_minutes_late": 30.0
+      "rate": 0.913,
+      "mean_minutes_late": 26.5
     },
     {
       "room": "OR3",
@@ -352,17 +352,17 @@
     },
     {
       "room": "OR5",
-      "n": 48,
-      "on_time": 37,
-      "rate": 0.7708,
+      "n": 47,
+      "on_time": 36,
+      "rate": 0.766,
       "mean_minutes_late": 21.1
     },
     {
       "room": "All rooms",
-      "n": 235,
-      "on_time": 199,
-      "rate": 0.8468,
-      "mean_minutes_late": 22.4
+      "n": 233,
+      "on_time": 198,
+      "rate": 0.8498,
+      "mean_minutes_late": 21.8
     }
   ],
   "turnover": {

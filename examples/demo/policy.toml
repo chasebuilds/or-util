@@ -8,7 +8,7 @@ staffed_days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 
 [blocks]
 turnover_credit_minutes = 30   # credit for the gap before the next case in the block
-count_released_time = false    # released block time stays out of the utilization denominator
+count_released_time = false    # time released before the deadline stays out of the denominator
 
 [starts]
 grace_minutes = 5              # first case is on time when in-room is within this of schedule

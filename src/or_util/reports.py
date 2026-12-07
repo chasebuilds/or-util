@@ -124,8 +124,9 @@ def to_text(an: Analysis, flag_limit: int | None = 12) -> str:
     L += ["", "Rooms (utilization = in-room minutes inside the staffed day / staffed minutes; "
           "OT = overtime)"]
     L += table(ROOM_HEADERS, room_rows(an))
-    L += ["", f"Blocks by owner (turnover credit {p.turnover_credit:g} min; released time "
-          f"{'counted' if p.count_released else 'not counted'} in utilization)"]
+    L += ["", f"Blocks by owner (turnover credit {p.turnover_credit:g} min; time released on "
+          f"time {'counted' if p.count_released else 'not counted'} in utilization, "
+          "late releases counted)"]
     L += table(BLOCK_HEADERS, block_rows([*an.block_owners, an.block_all]))
     bk = an.block_all
     L += [f"  Released on time {bk.on_time}, released late {bk.late}, unreleased {bk.unreleased} "

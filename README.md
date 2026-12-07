@@ -30,9 +30,9 @@ not put real patient data into the demo folders, an issue or a pull request.
 
 Numbers below are from the committed synthetic demo.
 
-- How much of the staffed day are rooms in use? Room utilization 45.3% (OR2 highest at 57.6%, OR6 lowest at 32.1%).
-- How much allocated block time gets used? Block utilization 63.0% (1,096.4 of 1,740.0 allocated hours used).
-- Do first cases start on time? 84.7% (199 of 235) within a 5 minute grace.
+- How much of the staffed day are rooms in use? Room utilization 45.2% (OR2 highest at 57.6%, OR6 lowest at 32.1%).
+- How much allocated block time gets used? Block utilization 60.9% (1,091.9 of 1,792.0 allocated hours used).
+- Do first cases start on time? 85.0% (198 of 233) within a 5 minute grace.
 - How long are turnovers, and how much overtime is there? Median turnover 35.0 min; 1,557 overtime minutes on 26 room-days.
 - How often are cases cancelled the same day? 6.2% (56 of 896).
 - Are booked durations close? 57% within 15 minutes; a simple better estimate changes mean absolute error by -23.1%.
@@ -114,7 +114,7 @@ staffed_days = ["Mon", "Tue", "Wed", "Thu", "Fri"]
 
 [blocks]
 turnover_credit_minutes = 30   # credit for the gap before the next case in the block
-count_released_time = false    # released block time stays out of the utilization denominator
+count_released_time = false    # time released before the deadline stays out of the denominator
 
 [starts]
 grace_minutes = 5              # first case is on time when in-room is within this of schedule
@@ -151,26 +151,32 @@ Unknown keys are errors, so a typo does not silently do nothing.
    block owner (the owner matches the case service or surgeon) are counted as used.
 3. **Block utilization.** In-block minutes are the in-room minutes of the owner's cases that
    fall inside the block. The turnover credit adds, for each owner case that ends inside the
-   block and is followed by another case that starts inside it, the smaller of the credit
-   (default 30 minutes), the actual gap and the time left in the block. Used minutes are capped
+   block and is followed by another case of the owner that starts inside it, the smaller of the
+   credit (default 30 minutes), the actual gap and the time left in the block. A gap before
+   another service's case earns no credit. Used minutes are capped
    at the allocated minutes, and utilization is used over allocated.
 4. **Released and unreleased.** A block with a `released_date` is released; it is on time when
-   the date is at least `release_days` before the block date, otherwise late. Released block
-   days are left out of the utilization denominator unless `count_released_time` is true.
+   the date is at least `release_days` before the block date, otherwise late. Blocks released
+   on time (or released with no `release_days`) are left out of the utilization denominator
+   unless `count_released_time` is true. A late release stays in the denominator, so giving
+   time back after the deadline does not raise the owner's utilization.
    An unreleased block with no in-room minutes from anyone is counted as an empty unreleased
    block. Block rows with no owner are counted and flagged (OR007) but not scored.
 5. **Room utilization.** In-room minutes inside the staffed day (default 07:30 to 15:30, Monday
-   to Friday) over staffed minutes, for every room-day that had a completed case or a block.
+   to Friday) over staffed minutes, for every room-day that had a completed case or a block. When
+   cases overlap in one room (OR002) a minute is counted once. Cases running past the staffed
+   end count only up to it; the rest is overtime.
 6. **First-case on-time start.** The first elective case of each staffed room-day by scheduled
-   start. It is on time when in-room is no later than the scheduled start plus the grace
-   minutes (default 5); equal to the limit is on time.
+   start (cancelled rows skipped). If that case has no in-room time the room-day is left out
+   rather than scoring the second case as first. It is on time when in-room is no later than
+   the scheduled start plus the grace minutes (default 5); equal to the limit is on time.
 7. **Turnover.** Wheels-out to the next wheels-in in the same room on the same day, for every
    case type. Gaps over the cap (default 120 minutes) are left out and counted; a gap of exactly
    the cap is kept. Overlapping cases give a negative gap, which is left out and counted (see
    OR002). Mean, median and 90th percentile (linear interpolation, the common "type 7" rule).
-8. **Overtime.** In-room minutes after the staffed end on a staffed day. Emergency cases are
-   left out unless `include_emergency` is true. Reported per room as room-days over, total
-   minutes and the largest day.
+8. **Overtime.** In-room minutes after the staffed end on a staffed day (overlapping cases
+   counted once). Emergency cases are left out unless `include_emergency` is true. Reported
+   per room as room-days over, total minutes and the largest day.
 9. **Same-day cancellations.** Elective and add-on rows that day. A cancelled row is a same-day
    cancel unless its `cancel_date` is before the surgery date, in which case it is counted
    separately and leaves the denominator. The rate is same-day cancels over booked cases, with a
@@ -249,7 +255,7 @@ adds **40** minutes of overtime.
 minutes, so the estimate is the median, **80**. A case booked for 60 that took 85 is 25 minutes
 off as booked and 5 minutes off with the estimate.
 
-**Demo totals.** 199 of 235 first cases started on time, **84.7%**. 56 of 896 booked cases were
+**Demo totals.** 198 of 233 first cases started on time, **85.0%**. 56 of 896 booked cases were
 cancelled the same day, **6.2%**. Over 941 back-tested cases the booked durations have a mean
 absolute error of **18.4** minutes and the better estimate **14.2** minutes.
 
@@ -266,10 +272,10 @@ Synthetic data only. Flags are for review. Measures are modeled on common periop
 Summary
   Cases read / used                        1,033 / 1,025
   Cases with in-room times                 961
-  Block days                               260 (226 counted)
-  Room utilization (staffed day)           45.3%
-  Block utilization                        63.0%
-  First-case on-time starts (grace 5 min)  84.7% (199 of 235)
+  Block days                               260 (233 counted)
+  Room utilization (staffed day)           45.2%
+  Block utilization                        60.9%
+  First-case on-time starts (grace 5 min)  85.0% (198 of 233)
   Turnover, median                         35.0 min (n 591)
   Overtime past staffed end                1,557 min on 26 room-days
   Same-day cancellation rate               6.2% (56 of 896)
@@ -278,13 +284,13 @@ Summary
 
 Rooms (utilization = in-room minutes inside the staffed day / staffed minutes; OT = overtime)
   Room       Room-days  Cases  Utilization  First cases  On time  Turnover med  OT days  OT min
-  OR1               50    117        44.5%           46    84.8%          38.0        1     271
-  OR2               50    148        57.6%           47    89.4%          34.0        9     461
+  OR1               50    117        44.4%           46    84.8%          38.0        1     271
+  OR2               50    148        57.6%           46    91.3%          34.0        9     461
   OR3               50    136        37.5%           46    84.8%          36.0        0       0
   OR4               50    205        54.5%           48    87.5%          32.0        9     623
-  OR5               50    175        45.3%           48    77.1%          35.0        0       0
+  OR5               50    175        45.2%           47    76.6%          35.0        0       0
   OR6               50    141        32.1%            0        -          40.0        7     202
-  All rooms        300    922        45.3%          235    84.7%          35.0       26   1,557
+  All rooms        300    922        45.2%          233    85.0%          35.0       26   1,557
 ```
 <!-- sample-end -->
 
